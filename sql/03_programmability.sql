@@ -39,7 +39,7 @@ DELIMITER //
 
 CREATE FUNCTION fn_get_freelancer_completed_count(p_freelancer_id INT)
 RETURNS INT
-DETERMINISTIC
+NOT DETERMINISTIC
 READS SQL DATA
 BEGIN
     DECLARE completed_count INT;
@@ -61,7 +61,7 @@ DELIMITER //
 
 CREATE FUNCTION fn_calculate_net_earnings(p_freelancer_id INT)
 RETURNS DECIMAL(10,2)
-DETERMINISTIC
+NOT DETERMINISTIC
 READS SQL DATA
 BEGIN
     DECLARE net_earnings DECIMAL(10,2);
@@ -71,7 +71,8 @@ BEGIN
     FROM PAYMENT AS p
     INNER JOIN PROJECT_ASSIGNMENT AS a
         ON p.Assignment_ID = a.Assignment_ID
-    WHERE a.Freelancer_ID = p_freelancer_id;
+    WHERE a.Freelancer_ID = p_freelancer_id
+      AND p.Payment_Status = 'Completed';
 
     RETURN net_earnings;
 END//

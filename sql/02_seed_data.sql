@@ -131,4 +131,74 @@ VALUES
     (43, 'Product Analytics',       'Owns product KPI dashboards, experiment analysis, and research data quality.'),
     (44, 'Quality Assurance',       'Supervises service quality audits and dispute prevention across assigned divisions.');
 
+INSERT INTO `AI_SKILL`
+    (`Skill_ID`, `Skill_Name`, `AI_Category`, `Description`)
+VALUES
+    (1,  'Predictive Modeling',       'Machine Learning',      'Builds forecasting and classification models from structured data.'),
+    (2,  'Natural Language Processing','Natural Language Processing', 'Processes and understands human language across multiple languages.'),
+    (3,  'Computer Vision',            'Computer Vision',       'Extracts insights from images and video using machine learning.'),
+    (4,  'Deep Learning',              'Deep Learning',         'Develops neural network architectures for complex data problems.'),
+    (5,  'Data Analytics',             'Data Analytics',        'Transforms business data into actionable insights and reports.'),
+    (6,  'Generative AI',               'Generative AI',         'Builds applications that generate useful text, images, or other content.'),
+    (7,  'MLOps',                      'Machine Learning',      'Deploys, monitors, and maintains machine learning systems in production.'),
+    (8,  'Optimization',               'Data Analytics',        'Applies analytical methods to improve resource allocation and operations.'),
+    (9,  'Information Retrieval',       'Natural Language Processing', 'Finds relevant information in large text and document collections.'),
+    (10, 'Explainable AI',              'Data Analytics',        'Makes model predictions interpretable for users and decision-makers.'),
+    (11, 'Object Detection',            'Computer Vision',       'Identifies and locates objects in images or video streams.'),
+    (12, 'Prompt Engineering',          'Generative AI',        'Designs and evaluates prompts for reliable generative AI workflows.');
+
+INSERT INTO `PROJECT`
+    (`Project_ID`, `Client_ID`, `Project_Title`, `Description`, `Budget_Amount`, `Deadline_Date`, `Project_Status`)
+VALUES
+    (1,  13, 'Adaptive Learning Recommendation Engine', 'Build a personalized course recommendation model using learner progress and assessment history.', 12500.00, '2027-02-15', 'Open'),
+    (2,  14, 'Real-Time FinTech Fraud Detection', 'Develop a transaction risk scoring model with explainable alerts for the payments team.', 28000.00, '2027-03-31', 'Open'),
+    (3,  15, 'Medical Imaging Triage Classifier', 'Create a validated image classification workflow to prioritize radiology cases for clinical review.', 32000.00, '2027-02-28', 'Open'),
+    (4,  16, 'Retail Product Recommendation Platform', 'Prototype a recommendation service using customer interactions and product catalog data.', 18500.00, '2027-01-30', 'Open'),
+    (5,  17, 'Smallholder Crop Yield Forecasting', 'Forecast seasonal yields from weather, soil, and historical harvest records for local farms.', 9200.00, '2027-03-15', 'Open'),
+    (6,  18, 'Fleet Demand Forecasting and MLOps', 'Deploy a monitored demand forecasting pipeline to improve regional vehicle allocation.', 24000.00, '2027-04-15', 'Open'),
+    (7,  19, 'Sinhala-English Tutoring Assistant', 'Analyze student questions and route them to relevant bilingual learning materials.', 14000.00, '2027-02-10', 'Open'),
+    (8,  20, 'Financial Services Knowledge Assistant', 'Build a retrieval-augmented assistant grounded in approved customer support documents.', 22500.00, '2027-03-25', 'Open'),
+    (9,  21, 'Enterprise Data Insights Dashboard', 'Deliver an analytics solution that highlights operational trends and performance indicators.', 16500.00, '2027-02-20', 'Open'),
+    (10, 22, 'Explainable Patient Readmission Risk Model', 'Develop a clinically reviewable risk model using de-identified patient encounter data.', 19800.00, '2027-04-01', 'Open'),
+    (11, 23, 'Clinical Records OCR and Object Detection', 'Extract key fields from scanned medical forms and identify regions requiring manual review.', 26500.00, '2027-04-30', 'Open'),
+    (12, 24, 'Agriculture Content Generation Workflow', 'Create a controlled generative AI workflow for drafting localized farmer education materials.', 7800.00, '2027-01-31', 'Open');
+
+INSERT INTO `PROJECT_REQUIREMENT`
+    (`Project_ID`, `Skill_ID`, `Required_Level`, `Is_Mandatory`)
+VALUES
+    (1,  1,  'Advanced',      1),
+    (1,  2,  'Intermediate',  1),
+    (2,  1,  'Expert',        1),
+    (3,  3,  'Advanced',      1),
+    (3,  4,  'Advanced',      1),
+    (4,  5,  'Advanced',      1),
+    (5,  8,  'Intermediate',  1),
+    (6,  7,  'Advanced',      1),
+    (7,  2,  'Advanced',      1),
+    (8,  6,  'Advanced',      1),
+    (9,  5,  'Intermediate',  1),
+    (9,  9,  'Intermediate',  0),
+    (10, 10, 'Advanced',      1),
+    (11, 11, 'Advanced',      1),
+    (12, 12, 'Intermediate',  1);
+
+INSERT INTO `PROPOSAL`
+    (`Proposal_ID`, `Project_ID`, `Freelancer_ID`, `Bid_Amount`, `Estimated_Days`, `Cover_Letter`, `Proposal_Status`)
+VALUES
+    (1,  1,  1, 11200.00, 28, 'I can build a transparent recommendation baseline and validate it with your learner engagement data.', 'Pending'),
+    (2,  1,  2, 11900.00, 32, 'I have experience personalizing bilingual learning journeys and can deliver a tested prototype.', 'Rejected'),
+    (3,  2,  4, 26500.00, 55, 'I will develop a robust fraud scoring pipeline with model explanations and evaluation documentation.', 'Accepted'),
+    (4,  2,  1, 25800.00, 52, 'My production forecasting and classification experience fits your transaction risk requirements.', 'Pending'),
+    (5,  3,  3, 30500.00, 60, 'I can prepare an image classification workflow with careful validation and clinician-facing review outputs.', 'Pending'),
+    (6,  3, 11, 31200.00, 58, 'I specialize in computer vision and will focus on reliable image triage and error analysis.', 'Rejected'),
+    (7,  4,  5, 17200.00, 38, 'I will analyze catalog and customer behavior data to deliver a measurable recommendation prototype.', 'Accepted'),
+    (8,  5,  8,  8700.00, 30, 'I can combine seasonal patterns and weather signals into a practical crop yield forecast.', 'Pending'),
+    (9,  6,  7, 22800.00, 48, 'I will deploy a monitored forecasting service with reproducible training and operational alerts.', 'Accepted'),
+    (10, 7,  2, 13200.00, 35, 'I can build and evaluate a Sinhala-English question understanding and content routing solution.', 'Pending'),
+    (11, 8,  6, 21400.00, 42, 'I will implement a grounded retrieval-augmented assistant with source-aware responses.', 'Rejected'),
+    (12, 9,  5, 15400.00, 34, 'I can turn your operational data into a clear dashboard and a documented set of business metrics.', 'Pending'),
+    (13, 10, 10, 18700.00, 44, 'I will build an explainable risk model and prepare validation materials for clinical review.', 'Accepted'),
+    (14, 11, 9, 25100.00, 50, 'I can combine document processing and computer vision to extract fields from scanned records.', 'Pending'),
+    (15, 12, 12,  6900.00, 24, 'I will create a prompt workflow with review steps and localized agriculture content examples.', 'Rejected');
+
 

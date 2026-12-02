@@ -33,21 +33,69 @@ DELIMITER ;
 
 -- [MEMBER 2: USER-DEFINED FUNCTIONS (2 UDFs)]
 
+DROP FUNCTION IF EXISTS fn_get_freelancer_completed_count;
+
+DELIMITER //
+
+CREATE FUNCTION fn_get_freelancer_completed_count(p_freelancer_id INT)
+RETURNS INT
+NOT DETERMINISTIC
+READS SQL DATA
+BEGIN
+    DECLARE completed_count INT;
+
+    SELECT COUNT(*)
+    INTO completed_count
+    FROM PROJECT_ASSIGNMENT
+    WHERE Freelancer_ID = p_freelancer_id
+      AND Assignment_Status = 'Completed';
+
+    RETURN completed_count;
+END//
+
+DELIMITER ;
+
+DROP FUNCTION IF EXISTS fn_calculate_net_earnings;
+
+DELIMITER //
+
+CREATE FUNCTION fn_calculate_net_earnings(p_freelancer_id INT)
+RETURNS DECIMAL(10,2)
+NOT DETERMINISTIC
+READS SQL DATA
+BEGIN
+    DECLARE net_earnings DECIMAL(10,2);
+
+    SELECT COALESCE(SUM(p.Net_Freelancer_Amount), 0.00)
+    INTO net_earnings
+    FROM PAYMENT AS p
+    INNER JOIN PROJECT_ASSIGNMENT AS a
+        ON p.Assignment_ID = a.Assignment_ID
+    WHERE a.Freelancer_ID = p_freelancer_id
+      AND p.Payment_Status = 'Completed';
+
+    RETURN net_earnings;
+END//
+
+DELIMITER ;
+
 -- [MEMBER 3: STORED PROCEDURE 1 - ACCEPT PROPOSAL]
 
 DROP PROCEDURE IF EXISTS sp_accept_proposal_and_assign_project;
 
 DELIMITER //
 
-CREATE PROCEDURE sp_accept_proposal_and_assign_project(IN p_proposal_id INT)
+CREATE PROCEDURE sp_accept_proposal_and_assign_project(IN p_proposal_id INT UNSIGNED)
 BEGIN
     DECLARE v_project_id INT UNSIGNED DEFAULT NULL;
     DECLARE v_freelancer_id INT UNSIGNED DEFAULT NULL;
     DECLARE v_bid_amount DECIMAL(10,2) DEFAULT NULL;
-    DECLARE v_proposal_not_found BOOLEAN DEFAULT FALSE;
+    DECLARE v_proposal_status VARCHAR(20) DEFAULT NULL;
+    DECLARE v_project_status VARCHAR(20) DEFAULT NULL;
+    DECLARE v_record_not_found BOOLEAN DEFAULT FALSE;
 
     DECLARE CONTINUE HANDLER FOR NOT FOUND
-        SET v_proposal_not_found = TRUE;
+        SET v_record_not_found = TRUE;
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
         ROLLBACK;
@@ -56,15 +104,38 @@ BEGIN
 
     START TRANSACTION;
 
-    SELECT Project_ID, Freelancer_ID, Bid_Amount
-    INTO v_project_id, v_freelancer_id, v_bid_amount
+    SELECT Project_ID, Freelancer_ID, Bid_Amount, Proposal_Status
+    INTO v_project_id, v_freelancer_id, v_bid_amount, v_proposal_status
     FROM PROPOSAL
     WHERE Proposal_ID = p_proposal_id
     FOR UPDATE;
 
-    IF v_proposal_not_found THEN
+    IF v_record_not_found THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'Proposal not found';
+    END IF;
+
+    IF v_proposal_status <> 'Pending' THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Proposal status is not Pending';
+    END IF;
+
+    SET v_record_not_found = FALSE;
+
+    SELECT Project_Status
+    INTO v_project_status
+    FROM PROJECT
+    WHERE Project_ID = v_project_id
+    FOR UPDATE;
+
+    IF v_record_not_found THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Parent project not found';
+    END IF;
+
+    IF v_project_status <> 'Open' THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Project status is not Open';
     END IF;
 
     UPDATE PROPOSAL
@@ -75,7 +146,7 @@ BEGIN
     SET Proposal_Status = 'Rejected'
     WHERE Project_ID = v_project_id
       AND Proposal_ID <> p_proposal_id
-      AND Proposal_Status IN ('Pending', 'Accepted');
+      AND Proposal_Status = 'Pending';
 
     UPDATE PROJECT
     SET Project_Status = 'In Progress'

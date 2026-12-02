@@ -33,6 +33,51 @@ DELIMITER ;
 
 -- [MEMBER 2: USER-DEFINED FUNCTIONS (2 UDFs)]
 
+DROP FUNCTION IF EXISTS fn_get_freelancer_completed_count;
+
+DELIMITER //
+
+CREATE FUNCTION fn_get_freelancer_completed_count(p_freelancer_id INT)
+RETURNS INT
+DETERMINISTIC
+READS SQL DATA
+BEGIN
+    DECLARE completed_count INT;
+
+    SELECT COUNT(*)
+    INTO completed_count
+    FROM PROJECT_ASSIGNMENT
+    WHERE Freelancer_ID = p_freelancer_id
+      AND Assignment_Status = 'Completed';
+
+    RETURN completed_count;
+END//
+
+DELIMITER ;
+
+DROP FUNCTION IF EXISTS fn_calculate_net_earnings;
+
+DELIMITER //
+
+CREATE FUNCTION fn_calculate_net_earnings(p_freelancer_id INT)
+RETURNS DECIMAL(10,2)
+DETERMINISTIC
+READS SQL DATA
+BEGIN
+    DECLARE net_earnings DECIMAL(10,2);
+
+    SELECT COALESCE(SUM(p.Net_Freelancer_Amount), 0.00)
+    INTO net_earnings
+    FROM PAYMENT AS p
+    INNER JOIN PROJECT_ASSIGNMENT AS a
+        ON p.Assignment_ID = a.Assignment_ID
+    WHERE a.Freelancer_ID = p_freelancer_id;
+
+    RETURN net_earnings;
+END//
+
+DELIMITER ;
+
 -- [MEMBER 3: STORED PROCEDURE 1 - ACCEPT PROPOSAL]
 
 -- [MEMBER 4: STORED PROCEDURE 2 - RESOLVE DISPUTE]

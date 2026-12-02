@@ -131,4 +131,60 @@ VALUES
     (43, 'Product Analytics',       'Owns product KPI dashboards, experiment analysis, and research data quality.'),
     (44, 'Quality Assurance',       'Supervises service quality audits and dispute prevention across assigned divisions.');
 
+-- ============================================================================
+-- [MEMBER 2 / FREELANCER MODULE]: AI_SKILL, FREELANCER_SKILL, AI_SERVICE
+-- ============================================================================
+
+INSERT INTO `AI_SKILL`
+    (`Skill_ID`, `Skill_Name`, `AI_Category`, `Description`)
+VALUES
+    (1,  'Predictive Modeling & Forecasting', 'Machine Learning',            'Supervised learning, time-series forecasting, and tabular feature engineering.'),
+    (2,  'MLOps & Model Deployment',          'Machine Learning',            'CI/CD pipelines, Docker model serving, drift monitoring, and cloud ML scaling.'),
+    (3,  'Transformer & Neural Architectures','Deep Learning',               'Custom PyTorch/TensorFlow neural networks, attention models, and embeddings.'),
+    (4,  'Recommendation Systems',            'Deep Learning',               'Collaborative filtering, neural rankers, and personalized content engines.'),
+    (5,  'Sentiment & Text Classification',   'Natural Language Processing', 'Multilingual sentiment detection, intent routing, and automated text tagging.'),
+    (6,  'Document Extraction & NER',         'Natural Language Processing', 'Named entity recognition, invoice parsing, and semantic search indexing.'),
+    (7,  'Object Detection & Tracking',       'Computer Vision',             'Real-time YOLO detection, video analytics, and industrial defect inspection.'),
+    (8,  'Medical & OCR Image Analysis',      'Computer Vision',             'Diagnostic image segmentation, optical character recognition, and edge vision.'),
+    (9,  'RAG Systems & Vector Databases',    'Generative AI',               'Retrieval-Augmented Generation pipelines using Pinecone, FAISS, and LangChain.'),
+    (10, 'LLM Fine-Tuning & Prompt Pipelines','Generative AI',               'Domain adaptation (LoRA/QLoRA), structured JSON prompting, and AI agent workflows.'),
+    (11, 'Business Intelligence & KPI Dashboards','Data Analytics',          'Automated executive reporting, SQL analytics, and interactive visual storytelling.'),
+    (12, 'Healthcare & Risk Statistical Modeling','Data Analytics',           'Explainable clinical scoring, hypothesis testing, and predictive risk audits.');
+
+INSERT INTO `FREELANCER_SKILL`
+    (`Freelancer_ID`, `Skill_ID`, `Proficiency_Level`, `Years_Used`)
+VALUES
+    (1,  1,  'Expert',       7),
+    (1,  2,  'Advanced',     4),
+    (2,  5,  'Expert',       8),
+    (2,  6,  'Advanced',     5),
+    (3,  7,  'Expert',       6),
+    (3,  8,  'Advanced',     5),
+    (4,  3,  'Expert',       9),
+    (4,  4,  'Expert',       7),
+    (5,  11, 'Expert',       4),
+    (6,  9,  'Expert',       5),
+    (6,  10, 'Advanced',     4),
+    (7,  2,  'Expert',       10),
+    (8,  1,  'Advanced',     5),
+    (9,  6,  'Expert',       7),
+    (10, 12, 'Expert',       6),
+    (11, 7,  'Expert',       8),
+    (12, 10, 'Beginner',     1);
+
+INSERT INTO `AI_SERVICE`
+    (`Service_ID`, `Freelancer_ID`, `Skill_ID`, `Service_Title`, `Description`, `Base_Price`, `Delivery_Days`, `Is_Active`)
+VALUES
+    (1,  1,  1,  'Custom Sales & Demand Forecasting ML Model',       'End-to-end time-series forecasting pipeline with clean Python API and accuracy report.', 450.00, 7,  1),
+    (2,  2,  5,  'Sinhala-English Customer Sentiment Analyzer',        'Custom NLP classifier trained on local social media and customer support transcripts.',  520.00, 10, 1),
+    (3,  3,  7,  'Real-Time Factory Defect Detection Vision System',   'YOLOv8 computer vision pipeline optimized for edge cameras and quality assurance.',      780.00, 14, 1),
+    (4,  4,  4,  'E-Commerce Neural Product Recommendation Engine',    'Deep learning personalized ranking API to boost store conversion and cart size.',        950.00, 14, 1),
+    (5,  5,  11, 'Automated Executive KPI & SQL Analytics Dashboard', 'Interactive business intelligence dashboard with automated daily data refresh.',         320.00, 5,  1),
+    (6,  6,  9,  'Enterprise Knowledge-Base RAG Chatbot',             'Private document Q&A assistant powered by vector search and citation-backed answers.',   680.00, 9,  1),
+    (7,  6,  10, 'Custom LLM Fine-Tuning & Structured Prompt API',    'Domain-specific model tuning with strict JSON output validation and guardrails.',        820.00, 12, 1),
+    (8,  7,  2,  'Production MLOps Docker & Cloud CI/CD Setup',       'Automated model registry, container deployment, and live data drift alerting.',          1100.00,10, 1),
+    (9,  8,  1,  'Fleet Route & Logistics Predictive Optimization',   'Predictive delay and fuel optimization model tailored for regional transport fleets.',   540.00, 8,  1),
+    (10, 9,  6,  'Automated PDF Invoice & Contract Entity Extractor', 'High-accuracy NLP extraction pipeline turning unstructured documents into clean JSON.',   610.00, 7,  1),
+    (11, 10, 12, 'Explainable Healthcare Risk Scoring Model',         'SHAP-interpreted statistical risk assessment model with clinical audit documentation.',  740.00, 11, 1),
+    (12, 11, 8,  'High-Speed Document OCR & Video Analytics Module',  'Multi-format optical character recognition and automated video frame indexing.',          890.00, 12, 1);
 

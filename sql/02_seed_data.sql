@@ -132,3 +132,56 @@ VALUES
     (44, 'Quality Assurance',       'Supervises service quality audits and dispute prevention across assigned divisions.');
 
 
+-- [MEMBER 2: AI SKILLS, FREELANCER SKILLS, AND AI SERVICES]
+
+INSERT INTO `AI_SKILL`
+    (`Skill_ID`, `Skill_Name`, `AI_Category`, `Description`)
+VALUES
+    (1,  'Machine Learning Engineering', 'Machine Learning', 'Build, train, validate, and deploy supervised and unsupervised machine learning models.'),
+    (2,  'Natural Language Processing', 'Natural Language Processing', 'Develop text classification, language understanding, and multilingual NLP applications.'),
+    (3,  'Computer Vision', 'Computer Vision', 'Create image and video analysis systems for detection, segmentation, and recognition.'),
+    (4,  'Deep Learning', 'Deep Learning', 'Design and optimize neural networks using modern deep learning frameworks.'),
+    (5,  'Data Analytics', 'Data Analytics', 'Analyze datasets, create dashboards, and deliver clear business intelligence insights.'),
+    (6,  'Generative AI Applications', 'Generative AI', 'Build RAG systems, prompt pipelines, and production applications powered by generative models.'),
+    (7,  'MLOps and Model Operations', 'Machine Learning', 'Automate model training, deployment, monitoring, and lifecycle management.'),
+    (8,  'Predictive Analytics', 'Data Analytics', 'Forecast trends and support operational decisions with statistical and predictive models.'),
+    (9,  'Text Mining and Document Intelligence', 'Natural Language Processing', 'Extract structure and insights from unstructured documents and text collections.'),
+    (10, 'Explainable AI for Healthcare', 'Data Analytics', 'Develop interpretable clinical models and transparent healthcare reporting solutions.'),
+    (11, 'Robotics and Video Analytics', 'Computer Vision', 'Apply object tracking, OCR, and visual analytics to robotics and video systems.'),
+    (12, 'AI Content Automation', 'Generative AI', 'Automate content generation, transformation, and review workflows with AI.');
+
+INSERT INTO `FREELANCER_SKILL`
+    (`Freelancer_ID`, `Skill_ID`, `Proficiency_Level`, `Years_Used`)
+VALUES
+    (1,  1,  'Expert',        7),
+    (2,  2,  'Expert',        8),
+    (3,  3,  'Advanced',      6),
+    (4,  4,  'Expert',        9),
+    (5,  5,  'Advanced',      4),
+    (6,  6,  'Expert',        5),
+    (7,  7,  'Expert',       10),
+    (8,  8,  'Advanced',      5),
+    (9,  9,  'Expert',        7),
+    (10, 10, 'Advanced',      6),
+    (11, 11, 'Expert',        8),
+    (12, 12, 'Intermediate',  1),
+    (1,  7,  'Advanced',      5),
+    (2,  6,  'Advanced',      4),
+    (3,  11, 'Advanced',      3);
+
+INSERT INTO `AI_SERVICE`
+    (`Freelancer_ID`, `Skill_ID`, `Service_Title`, `Description`, `Base_Price`, `Delivery_Days`, `Is_Active`)
+VALUES
+    (1,  1,  'Production Machine Learning Model', 'End-to-end training, validation, deployment, and monitoring for a business ML model.', 850.00, 14, 1),
+    (2,  2,  'Bilingual NLP and Sentiment Solution', 'Build Sinhala-English sentiment analysis and language understanding workflows.', 920.00, 12, 1),
+    (3,  3,  'Custom Computer Vision Inspection', 'Image classification and defect detection system with a deployable inference pipeline.', 980.00, 15, 1),
+    (4,  4,  'Deep Learning Recommendation Engine', 'Train and integrate a neural recommendation system for products or content.', 1250.00, 18, 1),
+    (5,  5,  'Interactive Business Data Dashboard', 'Clean, model, and visualize business metrics in an interactive executive dashboard.', 480.00, 7, 1),
+    (6,  6,  'Enterprise RAG Application', 'Create a secure retrieval-augmented generation assistant from your documents.', 1100.00, 14, 1),
+    (7,  7,  'MLOps Pipeline and Model Monitoring', 'Set up reproducible training, deployment, versioning, and model monitoring infrastructure.', 1450.00, 21, 1),
+    (8,  8,  'Demand Forecasting and Optimization', 'Predict operational demand and optimize resources using historical datasets.', 650.00, 10, 1),
+    (9,  9,  'Document Extraction and Search', 'Extract key fields and build multilingual search for business documents.', 780.00, 12, 1),
+    (10, 10, 'Explainable Healthcare Risk Model', 'Develop an interpretable patient-risk model with reporting and validation outputs.', 1050.00, 16, 1),
+    (11, 11, 'Video Analytics and OCR Platform', 'Detect objects, recognize text, and generate event insights from video streams.', 1320.00, 17, 1),
+    (12, 12, 'AI Content Workflow Automation', 'Automate content drafting and review using configurable generative AI workflows.', 320.00, 5, 1);
+

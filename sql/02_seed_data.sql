@@ -131,60 +131,57 @@ VALUES
     (43, 'Product Analytics',       'Owns product KPI dashboards, experiment analysis, and research data quality.'),
     (44, 'Quality Assurance',       'Supervises service quality audits and dispute prevention across assigned divisions.');
 
--- ============================================================================
--- [MEMBER 2 / FREELANCER MODULE]: AI_SKILL, FREELANCER_SKILL, AI_SERVICE
--- ============================================================================
+
+-- [MEMBER 2: AI SKILLS, FREELANCER SKILLS, AND AI SERVICES]
 
 INSERT INTO `AI_SKILL`
     (`Skill_ID`, `Skill_Name`, `AI_Category`, `Description`)
 VALUES
-    (1,  'Predictive Modeling & Forecasting', 'Machine Learning',            'Supervised learning, time-series forecasting, and tabular feature engineering.'),
-    (2,  'MLOps & Model Deployment',          'Machine Learning',            'CI/CD pipelines, Docker model serving, drift monitoring, and cloud ML scaling.'),
-    (3,  'Transformer & Neural Architectures','Deep Learning',               'Custom PyTorch/TensorFlow neural networks, attention models, and embeddings.'),
-    (4,  'Recommendation Systems',            'Deep Learning',               'Collaborative filtering, neural rankers, and personalized content engines.'),
-    (5,  'Sentiment & Text Classification',   'Natural Language Processing', 'Multilingual sentiment detection, intent routing, and automated text tagging.'),
-    (6,  'Document Extraction & NER',         'Natural Language Processing', 'Named entity recognition, invoice parsing, and semantic search indexing.'),
-    (7,  'Object Detection & Tracking',       'Computer Vision',             'Real-time YOLO detection, video analytics, and industrial defect inspection.'),
-    (8,  'Medical & OCR Image Analysis',      'Computer Vision',             'Diagnostic image segmentation, optical character recognition, and edge vision.'),
-    (9,  'RAG Systems & Vector Databases',    'Generative AI',               'Retrieval-Augmented Generation pipelines using Pinecone, FAISS, and LangChain.'),
-    (10, 'LLM Fine-Tuning & Prompt Pipelines','Generative AI',               'Domain adaptation (LoRA/QLoRA), structured JSON prompting, and AI agent workflows.'),
-    (11, 'Business Intelligence & KPI Dashboards','Data Analytics',          'Automated executive reporting, SQL analytics, and interactive visual storytelling.'),
-    (12, 'Healthcare & Risk Statistical Modeling','Data Analytics',           'Explainable clinical scoring, hypothesis testing, and predictive risk audits.');
+    (1,  'Machine Learning Engineering', 'Machine Learning', 'Build, train, validate, and deploy supervised and unsupervised machine learning models.'),
+    (2,  'Natural Language Processing', 'Natural Language Processing', 'Develop text classification, language understanding, and multilingual NLP applications.'),
+    (3,  'Computer Vision', 'Computer Vision', 'Create image and video analysis systems for detection, segmentation, and recognition.'),
+    (4,  'Deep Learning', 'Deep Learning', 'Design and optimize neural networks using modern deep learning frameworks.'),
+    (5,  'Data Analytics', 'Data Analytics', 'Analyze datasets, create dashboards, and deliver clear business intelligence insights.'),
+    (6,  'Generative AI Applications', 'Generative AI', 'Build RAG systems, prompt pipelines, and production applications powered by generative models.'),
+    (7,  'MLOps and Model Operations', 'Machine Learning', 'Automate model training, deployment, monitoring, and lifecycle management.'),
+    (8,  'Predictive Analytics', 'Data Analytics', 'Forecast trends and support operational decisions with statistical and predictive models.'),
+    (9,  'Text Mining and Document Intelligence', 'Natural Language Processing', 'Extract structure and insights from unstructured documents and text collections.'),
+    (10, 'Explainable AI for Healthcare', 'Data Analytics', 'Develop interpretable clinical models and transparent healthcare reporting solutions.'),
+    (11, 'Robotics and Video Analytics', 'Computer Vision', 'Apply object tracking, OCR, and visual analytics to robotics and video systems.'),
+    (12, 'AI Content Automation', 'Generative AI', 'Automate content generation, transformation, and review workflows with AI.');
 
 INSERT INTO `FREELANCER_SKILL`
     (`Freelancer_ID`, `Skill_ID`, `Proficiency_Level`, `Years_Used`)
 VALUES
-    (1,  1,  'Expert',       7),
-    (1,  2,  'Advanced',     4),
-    (2,  5,  'Expert',       8),
-    (2,  6,  'Advanced',     5),
-    (3,  7,  'Expert',       6),
-    (3,  8,  'Advanced',     5),
-    (4,  3,  'Expert',       9),
-    (4,  4,  'Expert',       7),
-    (5,  11, 'Expert',       4),
-    (6,  9,  'Expert',       5),
-    (6,  10, 'Advanced',     4),
-    (7,  2,  'Expert',       10),
-    (8,  1,  'Advanced',     5),
-    (9,  6,  'Expert',       7),
-    (10, 12, 'Expert',       6),
-    (11, 7,  'Expert',       8),
-    (12, 10, 'Beginner',     1);
+    (1,  1,  'Expert',        7),
+    (2,  2,  'Expert',        8),
+    (3,  3,  'Advanced',      6),
+    (4,  4,  'Expert',        9),
+    (5,  5,  'Advanced',      4),
+    (6,  6,  'Expert',        5),
+    (7,  7,  'Expert',       10),
+    (8,  8,  'Advanced',      5),
+    (9,  9,  'Expert',        7),
+    (10, 10, 'Advanced',      6),
+    (11, 11, 'Expert',        8),
+    (12, 12, 'Intermediate',  1),
+    (1,  7,  'Advanced',      5),
+    (2,  6,  'Advanced',      4),
+    (3,  11, 'Advanced',      3);
 
 INSERT INTO `AI_SERVICE`
-    (`Service_ID`, `Freelancer_ID`, `Skill_ID`, `Service_Title`, `Description`, `Base_Price`, `Delivery_Days`, `Is_Active`)
+    (`Freelancer_ID`, `Skill_ID`, `Service_Title`, `Description`, `Base_Price`, `Delivery_Days`, `Is_Active`)
 VALUES
-    (1,  1,  1,  'Custom Sales & Demand Forecasting ML Model',       'End-to-end time-series forecasting pipeline with clean Python API and accuracy report.', 450.00, 7,  1),
-    (2,  2,  5,  'Sinhala-English Customer Sentiment Analyzer',        'Custom NLP classifier trained on local social media and customer support transcripts.',  520.00, 10, 1),
-    (3,  3,  7,  'Real-Time Factory Defect Detection Vision System',   'YOLOv8 computer vision pipeline optimized for edge cameras and quality assurance.',      780.00, 14, 1),
-    (4,  4,  4,  'E-Commerce Neural Product Recommendation Engine',    'Deep learning personalized ranking API to boost store conversion and cart size.',        950.00, 14, 1),
-    (5,  5,  11, 'Automated Executive KPI & SQL Analytics Dashboard', 'Interactive business intelligence dashboard with automated daily data refresh.',         320.00, 5,  1),
-    (6,  6,  9,  'Enterprise Knowledge-Base RAG Chatbot',             'Private document Q&A assistant powered by vector search and citation-backed answers.',   680.00, 9,  1),
-    (7,  6,  10, 'Custom LLM Fine-Tuning & Structured Prompt API',    'Domain-specific model tuning with strict JSON output validation and guardrails.',        820.00, 12, 1),
-    (8,  7,  2,  'Production MLOps Docker & Cloud CI/CD Setup',       'Automated model registry, container deployment, and live data drift alerting.',          1100.00,10, 1),
-    (9,  8,  1,  'Fleet Route & Logistics Predictive Optimization',   'Predictive delay and fuel optimization model tailored for regional transport fleets.',   540.00, 8,  1),
-    (10, 9,  6,  'Automated PDF Invoice & Contract Entity Extractor', 'High-accuracy NLP extraction pipeline turning unstructured documents into clean JSON.',   610.00, 7,  1),
-    (11, 10, 12, 'Explainable Healthcare Risk Scoring Model',         'SHAP-interpreted statistical risk assessment model with clinical audit documentation.',  740.00, 11, 1),
-    (12, 11, 8,  'High-Speed Document OCR & Video Analytics Module',  'Multi-format optical character recognition and automated video frame indexing.',          890.00, 12, 1);
+    (1,  1,  'Production Machine Learning Model', 'End-to-end training, validation, deployment, and monitoring for a business ML model.', 850.00, 14, 1),
+    (2,  2,  'Bilingual NLP and Sentiment Solution', 'Build Sinhala-English sentiment analysis and language understanding workflows.', 920.00, 12, 1),
+    (3,  3,  'Custom Computer Vision Inspection', 'Image classification and defect detection system with a deployable inference pipeline.', 980.00, 15, 1),
+    (4,  4,  'Deep Learning Recommendation Engine', 'Train and integrate a neural recommendation system for products or content.', 1250.00, 18, 1),
+    (5,  5,  'Interactive Business Data Dashboard', 'Clean, model, and visualize business metrics in an interactive executive dashboard.', 480.00, 7, 1),
+    (6,  6,  'Enterprise RAG Application', 'Create a secure retrieval-augmented generation assistant from your documents.', 1100.00, 14, 1),
+    (7,  7,  'MLOps Pipeline and Model Monitoring', 'Set up reproducible training, deployment, versioning, and model monitoring infrastructure.', 1450.00, 21, 1),
+    (8,  8,  'Demand Forecasting and Optimization', 'Predict operational demand and optimize resources using historical datasets.', 650.00, 10, 1),
+    (9,  9,  'Document Extraction and Search', 'Extract key fields and build multilingual search for business documents.', 780.00, 12, 1),
+    (10, 10, 'Explainable Healthcare Risk Model', 'Develop an interpretable patient-risk model with reporting and validation outputs.', 1050.00, 16, 1),
+    (11, 11, 'Video Analytics and OCR Platform', 'Detect objects, recognize text, and generate event insights from video streams.', 1320.00, 17, 1),
+    (12, 12, 'AI Content Workflow Automation', 'Automate content drafting and review using configurable generative AI workflows.', 320.00, 5, 1);
 

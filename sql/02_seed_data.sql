@@ -238,6 +238,64 @@ VALUES
     (14, 11, 9, 25100.00, 50, 'I can combine document processing and computer vision to extract fields from scanned records.', 'Pending'),
     (15, 12, 12,  6900.00, 24, 'I will create a prompt workflow with review steps and localized agriculture content examples.', 'Rejected');
 
+-- [ADMIN MODULE WAVE 1: ASSIGNMENTS, PAYMENTS, REVIEWS, AND DISPUTES]
+
+INSERT INTO `PROJECT_ASSIGNMENT`
+    (`Assignment_ID`, `Project_ID`, `Proposal_ID`, `Freelancer_ID`, `Agreed_Amount`, `Start_Date`, `Completion_Date`, `Assignment_Status`)
+VALUES
+    (1,  1,  1,  1, 11200.00, '2025-06-01', '2025-06-28', 'Completed'),
+    (2,  2,  3,  4, 26500.00, '2025-06-05', '2025-07-30', 'Completed'),
+    (3,  3,  5,  3, 30500.00, '2025-06-10', NULL,         'Disputed'),
+    (4,  4,  7,  5, 17200.00, '2025-06-15', '2025-07-23', 'Completed'),
+    (5,  5,  8,  8,  8700.00, '2025-06-20', '2025-07-20', 'Completed'),
+    (6,  6,  9,  7, 22800.00, '2025-06-25', '2025-08-12', 'Completed'),
+    (7,  7, 10,  2, 13200.00, '2025-07-01', NULL,         'Active'),
+    (8,  9, 12,  5, 15400.00, '2025-07-05', NULL,         'Disputed'),
+    (9, 10, 13, 10, 18700.00, '2025-07-10', '2025-08-23', 'Completed'),
+    (10, 11, 14,  9, 25100.00, '2025-07-15', NULL,         'Active');
+
+INSERT INTO `PAYMENT`
+    (`Payment_ID`, `Assignment_ID`, `Amount_Paid`, `Platform_Fee`, `Net_Freelancer_Amount`, `Payment_Method`, `Payment_Status`, `Paid_At`)
+VALUES
+    (1,  1, 11200.00, 1120.00, 10080.00, 'Credit Card',    'Completed', '2025-06-29 10:00:00'),
+    (2,  2, 26500.00, 2650.00, 23850.00, 'Bank Transfer',  'Completed', '2025-07-31 10:00:00'),
+    (3,  3, 30500.00, 3050.00, 27450.00, 'Online Gateway', 'Pending',   '2025-08-01 10:00:00'),
+    (4,  4, 17200.00, 1720.00, 15480.00, 'PayPal',         'Completed', '2025-07-24 10:00:00'),
+    (5,  5,  8700.00,  870.00,  7830.00, 'Credit Card',    'Completed', '2025-07-21 10:00:00'),
+    (6,  6, 22800.00, 2280.00, 20520.00, 'Bank Transfer',  'Completed', '2025-08-13 10:00:00'),
+    (7,  7, 13200.00, 1320.00, 11880.00, 'Online Gateway', 'Refunded',  '2025-08-02 10:00:00'),
+    (8,  8, 15400.00, 1540.00, 13860.00, 'PayPal',         'Completed', '2025-08-15 10:00:00'),
+    (9,  9, 18700.00, 1870.00, 16830.00, 'Credit Card',    'Completed', '2025-08-24 10:00:00'),
+    (10, 10, 25100.00, 2510.00, 22590.00, 'Bank Transfer', 'Pending',   '2025-08-01 10:00:00');
+
+INSERT INTO `REVIEW`
+    (`Review_ID`, `Assignment_ID`, `Reviewer_ID`, `Reviewee_ID`, `Rating`, `Comment`, `Reviewed_At`)
+VALUES
+    (1,  1, 13,  1, 5, 'Clear recommendations and a reliable learning model delivered on schedule.', '2025-06-30 09:00:00'),
+    (2,  2, 14,  4, 5, 'Strong fraud detection results with useful explanations for the risk team.', '2025-08-01 09:00:00'),
+    (3,  3, 15,  3, 4, 'Good technical progress; final acceptance is being handled through the dispute process.', '2025-08-02 09:00:00'),
+    (4,  4, 16,  5, 4, 'The dashboard is clear and the supporting analysis is well documented.', '2025-07-25 09:00:00'),
+    (5,  5, 17,  8, 5, 'Useful forecast with practical recommendations for the farming season.', '2025-07-22 09:00:00'),
+    (6,  6, 18,  7, 5, 'Well monitored deployment and thorough operational handover.', '2025-08-14 09:00:00'),
+    (7,  7, 19,  2, 4, 'The bilingual assistant is progressing well and communication has been prompt.', '2025-08-05 09:00:00'),
+    (8,  8, 21,  5, 3, 'The dashboard needs revisions; the outstanding issues are under review.', '2025-08-16 09:00:00'),
+    (9,  9, 22, 10, 5, 'The risk model is interpretable and the validation materials are comprehensive.', '2025-08-25 09:00:00'),
+    (10, 10, 23,  9, 4, 'Good extraction quality and a helpful review workflow for the clinical team.', '2025-08-03 09:00:00');
+
+INSERT INTO `DISPUTE`
+    (`Dispute_ID`, `Assignment_ID`, `Raised_By_User_ID`, `Resolved_By_Admin_ID`, `Reason`, `Dispute_Status`, `Resolution_Notes`, `Created_At`)
+VALUES
+    (1,  1, 13, NULL, 'Request for clarification on the final model handover documentation.', 'Open',          NULL, '2025-07-01 08:00:00'),
+    (2,  2, 14, NULL, 'Client requested a review of the final fraud alert thresholds.',       'Under Review',  NULL, '2025-08-02 08:00:00'),
+    (3,  3, 15, NULL, 'Delivery acceptance and remaining imaging validation work are disputed.', 'Open',       NULL, '2025-08-03 08:00:00'),
+    (4,  4, 16, 26,   'A dashboard revision was requested after the agreed delivery.',        'Resolved',      'The revision was completed and accepted by the client.', '2025-07-26 08:00:00'),
+    (5,  5, 17, NULL, 'The client requested additional explanation of seasonal forecast inputs.', 'Under Review', NULL, '2025-07-23 08:00:00'),
+    (6,  6, 18, NULL, 'The parties need admin assistance confirming the monitoring handover.', 'Open',        NULL, '2025-08-15 08:00:00'),
+    (7,  7, 19, 25,   'A milestone payment timing concern was raised during active delivery.', 'Resolved',      'The milestone schedule was clarified and agreed by both parties.', '2025-08-06 08:00:00'),
+    (8,  8, 21, NULL, 'The scope and delivery quality of the analytics dashboard are disputed.', 'Under Review', NULL, '2025-08-17 08:00:00'),
+    (9,  9, 22, 27,   'The parties requested closure after the clinical review materials were accepted.', 'Closed', 'The parties confirmed the matter was settled.', '2025-08-26 08:00:00'),
+    (10, 10, 23, NULL, 'The client requested a review of the OCR extraction error rate.',       'Open',          NULL, '2025-08-04 08:00:00');
+
 -- [MEMBER 2: AI SKILLS, FREELANCER SKILLS, AND AI SERVICES]
 
 INSERT INTO `AI_SKILL`

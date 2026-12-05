@@ -165,3 +165,51 @@ DELIMITER ;
 -- [MEMBER 4: STORED PROCEDURE 2 - RESOLVE DISPUTE]
 
 -- [MEMBER 5: VIEWS (3) & STORED PROCEDURE 3 - REVENUE REPORT]
+
+DROP PROCEDURE IF EXISTS sp_resolve_dispute_case;
+
+DELIMITER //
+
+CREATE PROCEDURE sp_resolve_dispute_case(
+    IN p_dispute_id INT UNSIGNED,
+    IN p_admin_id INT UNSIGNED,
+    IN p_resolution_notes TEXT
+)
+BEGIN
+    DECLARE v_updated_rows INT DEFAULT 0;
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    START TRANSACTION;
+
+    IF NOT EXISTS (
+        SELECT 1
+        FROM ADMIN_STAFF
+        WHERE Admin_ID = p_admin_id
+    ) THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Admin staff member not found';
+    END IF;
+
+    UPDATE DISPUTE
+    SET Dispute_Status = 'Resolved',
+        Resolved_By_Admin_ID = p_admin_id,
+        Resolution_Notes = p_resolution_notes
+    WHERE Dispute_ID = p_dispute_id
+      AND Dispute_Status IN ('Open', 'Under Review');
+
+    SET v_updated_rows = ROW_COUNT();
+
+    IF v_updated_rows = 0 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Dispute not found or is not awaiting resolution';
+    END IF;
+
+    COMMIT;
+END//
+
+DELIMITER ;

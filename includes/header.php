@@ -75,14 +75,14 @@ $isActive = static function (string $path) use ($currentPage): bool {
                     <li class="nav-item">
                         <a class="nav-link<?= $isActive($path) ? ' active' : '' ?>"
                            <?= $isActive($path) ? 'aria-current="page"' : '' ?>
-                           href="<?= htmlspecialchars($path) ?>"><?= htmlspecialchars($label) ?></a>
+                           href="<?= htmlspecialchars($path, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></a>
                     </li>
                 <?php endforeach; ?>
             </ul>
             <div class="ms-auto d-flex align-items-center gap-2 mt-3 mt-lg-0">
                 <?php if ($loggedIn): ?>
-                    <span class="text-white fw-semibold"><?= htmlspecialchars($fullName) ?></span>
-                    <span class="badge text-bg-primary"><?= htmlspecialchars($userRole) ?></span>
+                    <span class="text-white fw-semibold"><?= htmlspecialchars($fullName, ENT_QUOTES, 'UTF-8') ?></span>
+                    <span class="badge text-bg-primary"><?= htmlspecialchars($userRole, ENT_QUOTES, 'UTF-8') ?></span>
                     <a class="btn btn-outline-light btn-sm" href="/mintora/auth/logout.php">Logout</a>
                 <?php else: ?>
                     <a class="btn btn-outline-light btn-sm" href="/mintora/auth/login.php">Login</a>
@@ -102,8 +102,8 @@ $isActive = static function (string $path) use ($currentPage): bool {
             $flashType = 'info';
         }
         ?>
-        <div class="alert alert-<?= htmlspecialchars($flashType) ?> alert-dismissible fade show" role="alert">
-            <?= htmlspecialchars($_SESSION['flash_message']) ?>
+        <div class="alert alert-<?= htmlspecialchars($flashType, ENT_QUOTES, 'UTF-8') ?> alert-dismissible fade show" role="alert">
+            <?= htmlspecialchars($_SESSION['flash_message'], ENT_QUOTES, 'UTF-8') ?>
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
         <?php

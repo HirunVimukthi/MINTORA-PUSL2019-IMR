@@ -173,7 +173,8 @@ DELIMITER //
 CREATE PROCEDURE sp_resolve_dispute_case(
     IN p_dispute_id INT UNSIGNED,
     IN p_admin_id INT UNSIGNED,
-    IN p_resolution_notes TEXT
+    IN p_resolution_notes TEXT,
+    IN p_dispute_status VARCHAR(20)
 )
 BEGIN
     DECLARE v_updated_rows INT DEFAULT 0;
@@ -195,8 +196,13 @@ BEGIN
             SET MESSAGE_TEXT = 'Admin staff member not found';
     END IF;
 
+    IF p_dispute_status IS NULL OR p_dispute_status NOT IN ('Resolved', 'Closed') THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Invalid final dispute status';
+    END IF;
+
     UPDATE DISPUTE
-    SET Dispute_Status = 'Resolved',
+    SET Dispute_Status = p_dispute_status,
         Resolved_By_Admin_ID = p_admin_id,
         Resolution_Notes = p_resolution_notes
     WHERE Dispute_ID = p_dispute_id

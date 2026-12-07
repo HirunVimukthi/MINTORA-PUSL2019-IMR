@@ -9,6 +9,10 @@ $database = 'mintora_db';
 $username = 'root';
 $password = '';
 $charset = 'utf8mb4';
+// Load local developer credentials if present (ignored by Git)
+if (file_exists(__DIR__ . '/db.local.php')) {
+    require __DIR__ . '/db.local.php';
+}
 
 $dsn = "mysql:host={$host};port={$port};dbname={$database};charset={$charset}";
 

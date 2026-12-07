@@ -120,7 +120,7 @@ require_once __DIR__ . '/../includes/header.php';
         <h1 class="h2 fw-bold mb-1">Manage users</h1>
         <p class="text-secondary mb-0">Review account roles and active status.</p>
     </div>
-    <a class="btn btn-outline-secondary" href="/mintora/admin/dashboard.php">Back to dashboard</a>
+    <a class="btn btn-outline-secondary btn-sm" href="/mintora/admin/dashboard.php"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back to dashboard</a>
 </section>
 
 <?php if ($dataError !== ''): ?>
@@ -129,8 +129,8 @@ require_once __DIR__ . '/../includes/header.php';
 
 <section class="card border-0 shadow-sm mb-4">
     <div class="card-body">
-        <form method="get" action="/mintora/admin/manage_users.php" class="row g-3 align-items-end">
-            <div class="col-sm-8 col-md-5 col-lg-4">
+        <form method="get" action="/mintora/admin/manage_users.php" class="d-flex flex-wrap align-items-end gap-2">
+            <div>
                 <label for="role" class="form-label">Filter by role</label>
                 <select id="role" name="role" class="form-select">
                     <option value="">All roles</option>
@@ -141,9 +141,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <?php endforeach; ?>
                 </select>
             </div>
-            <div class="col-auto">
-                <button type="submit" class="btn btn-primary">Apply filter</button>
-            </div>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-funnel me-1" aria-hidden="true"></i>Apply filter</button>
         </form>
     </div>
 </section>
@@ -163,7 +161,15 @@ require_once __DIR__ . '/../includes/header.php';
             </thead>
             <tbody>
                 <?php if ($users === []): ?>
-                    <tr><td colspan="6" class="text-center text-secondary py-4">No users found.</td></tr>
+                    <tr>
+                        <td colspan="6" class="text-center py-4">
+                            <div class="py-2">
+                                <i class="bi bi-people fs-3 text-secondary" aria-hidden="true"></i>
+                                <p class="fw-semibold mb-1">No users found</p>
+                                <p class="small text-secondary mb-0">Try changing the role filter to see more accounts.</p>
+                            </div>
+                        </td>
+                    </tr>
                 <?php else: ?>
                     <?php foreach ($users as $user): ?>
                         <?php
@@ -174,13 +180,20 @@ require_once __DIR__ . '/../includes/header.php';
                             'Suspended' => 'text-bg-danger',
                             default => 'text-bg-secondary',
                         };
+                        $roleBadgeClass = match ($user['User_Role']) {
+                            'Admin' => 'badge-soft-primary',
+                            'Manager' => 'badge-soft-indigo',
+                            'Freelancer' => 'badge-soft-success',
+                            'Client' => 'badge-soft-secondary',
+                            default => 'badge-soft-secondary',
+                        };
                         ?>
                         <tr>
                             <td class="fw-semibold"><?= htmlspecialchars((string) $user['Full_Name'], ENT_QUOTES, 'UTF-8') ?></td>
                             <td><?= htmlspecialchars((string) $user['Email'], ENT_QUOTES, 'UTF-8') ?></td>
-                            <td><?= htmlspecialchars((string) $user['User_Role'], ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><span class="badge <?= htmlspecialchars($roleBadgeClass, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) $user['User_Role'], ENT_QUOTES, 'UTF-8') ?></span></td>
                             <td><span class="badge <?= htmlspecialchars($badgeClass, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) $user['Account_Status'], ENT_QUOTES, 'UTF-8') ?></span></td>
-                            <td><?= htmlspecialchars((string) $user['Created_At'], ENT_QUOTES, 'UTF-8') ?></td>
+                            <td class="text-nowrap text-muted small"><?= htmlspecialchars(date('M d, Y', (int) strtotime((string) $user['Created_At'])), ENT_QUOTES, 'UTF-8') ?></td>
                             <td class="text-end">
                                 <form method="post" action="/mintora/admin/manage_users.php" class="d-inline">
                                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['admin_csrf_token'], ENT_QUOTES, 'UTF-8') ?>">

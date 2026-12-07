@@ -6,32 +6,32 @@ $domains = [
     [
         'name' => 'Machine Learning',
         'description' => 'Build predictive models, recommendation engines, and decision systems that turn data into action.',
-        'icon' => 'M12 3v4m0 10v4M3 12h4m10 0h4M5.64 5.64l2.83 2.83m7.06 7.06 2.83 2.83m0-12.72-2.83 2.83m-7.06 7.06-2.83 2.83M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z',
+        'icon' => 'cpu',
     ],
     [
         'name' => 'Deep Learning',
         'description' => 'Create and fine-tune neural networks for complex recognition, forecasting, and automation.',
-        'icon' => 'M12 3 4 7l8 4 8-4-8-4Zm-8 9 8 4 8-4M4 17l8 4 8-4',
+        'icon' => 'diagram-3',
     ],
     [
         'name' => 'Natural Language Processing',
         'description' => 'Make language useful with chatbots, search, translation, summarization, and text analytics.',
-        'icon' => 'M4 5h16v11H9l-5 4V5Zm4 4h8m-8 4h5',
+        'icon' => 'chat-square-text',
     ],
     [
         'name' => 'Computer Vision',
         'description' => 'Extract insight from images and video with detection, classification, and visual inspection.',
-        'icon' => 'M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Zm9.5-3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z',
+        'icon' => 'eye',
     ],
     [
         'name' => 'Generative AI',
         'description' => 'Ship practical generative workflows for content, code, copilots, and retrieval-augmented apps.',
-        'icon' => 'm12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Zm7 12 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z',
+        'icon' => 'stars',
     ],
     [
         'name' => 'Data Analytics',
         'description' => 'Transform raw information into reliable dashboards, experiments, and business-ready insight.',
-        'icon' => 'M4 19V9m5 10V5m5 14v-7m5 7V3M2 19h20',
+        'icon' => 'bar-chart-line',
     ],
 ];
 
@@ -102,13 +102,38 @@ if ($userRole === 'Freelancer') {
 } elseif ($userRole === 'Manager') {
     $domainUrl = '/mintora/manager/dashboard.php';
 }
+$quickActionsByRole = [
+    'Admin' => [
+        ['Manage Users', '/mintora/admin/manage_users.php', 'people'],
+        ['Review Disputes', '/mintora/admin/disputes.php', 'exclamation-triangle'],
+    ],
+    'Freelancer' => [
+        ['Browse Projects', '/mintora/freelancer/browse_projects.php', 'search'],
+        ['My Proposals', '/mintora/freelancer/my_proposals.php', 'file-earmark-text'],
+    ],
+    'Client' => [
+        ['Post a Project', '/mintora/client/post_project.php', 'plus-square'],
+        ['Manage Proposals', '/mintora/client/manage_proposals.php', 'people'],
+    ],
+    'Manager' => [
+        ['Revenue Reports', '/mintora/manager/reports.php', 'bar-chart-line'],
+    ],
+];
+$quickActions = $isLoggedIn
+    ? ($quickActionsByRole[$userRole] ?? [])
+    : [
+        ['Sign In', '/mintora/auth/login.php', 'box-arrow-in-right'],
+        ['Create Account', '/mintora/auth/register.php', 'person-plus'],
+    ];
 ?>
 
 <style>
-    .hero-panel {
-        background:
-            radial-gradient(ellipse at 10% 5%, rgba(99, 102, 241, 0.35), transparent 42%),
-            linear-gradient(135deg, #111827 0%, #312e81 58%, #4338ca 100%);
+    .mintora-hero h1,
+    .mintora-hero h2 {
+        color: #FFFFFF;
+    }
+    .mintora-hero p {
+        color: rgba(255, 255, 255, 0.84);
     }
     .domain-pill {
         color: #FFFFFF;
@@ -116,22 +141,16 @@ if ($userRole === 'Freelancer') {
         border: 1px solid rgba(255,255,255,0.28);
         backdrop-filter: blur(8px);
     }
-    .domain-card {
-        transition: all 0.2s ease;
-    }
-    .domain-card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 1rem 2rem rgba(17, 24, 39, 0.12) !important;
-    }
     .domain-icon {
         width: 2.75rem;
         height: 2.75rem;
         color: #4338ca;
         background: #eef2ff;
+        font-size: 1.25rem;
     }
 </style>
 
-<section class="hero-panel text-white rounded-4 shadow-lg p-4 p-md-5 mb-4">
+<section class="mintora-hero text-white rounded-4 shadow-lg p-4 p-md-5 mb-4">
     <div class="row align-items-center g-4">
         <div class="col-lg-8">
             <span class="badge rounded-pill text-bg-light text-primary mb-3">AI Projects &amp; Services Marketplace</span>
@@ -168,42 +187,39 @@ if ($userRole === 'Freelancer') {
 </section>
 
 <section class="card border-0 shadow-sm mb-4">
-    <div class="card-body d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 p-4">
+    <div class="card-body d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 py-3 px-4">
         <div>
             <?php if ($isLoggedIn): ?>
-                <h2 class="h4 mb-1">Welcome, <?= htmlspecialchars($fullName, ENT_QUOTES, 'UTF-8') ?></h2>
-                <p class="text-secondary mb-0">Signed in as <strong><?= htmlspecialchars($userRole, ENT_QUOTES, 'UTF-8') ?></strong></p>
+                <p class="small text-uppercase fw-semibold text-primary mb-1">Quick actions</p>
+                <h2 class="h5 mb-0">Welcome, <?= htmlspecialchars($fullName, ENT_QUOTES, 'UTF-8') ?></h2>
             <?php else: ?>
-                <h2 class="h4 mb-1">Welcome to MINTORA</h2>
-                <p class="text-secondary mb-0">Find your next opportunity in the AI ecosystem.</p>
+                <p class="small text-uppercase fw-semibold text-primary mb-1">Quick actions</p>
+                <h2 class="h5 mb-0">Find your next opportunity with MINTORA</h2>
             <?php endif; ?>
         </div>
         <div class="d-flex flex-wrap gap-2">
-            <?php if ($isLoggedIn): ?>
-                <a href="<?= htmlspecialchars($dashboardUrl, ENT_QUOTES, 'UTF-8') ?>" class="btn btn-primary">Go to Dashboard</a>
-                <?php if ($userRole === 'Freelancer'): ?>
-                    <a href="/mintora/freelancer/browse_projects.php" class="btn btn-outline-primary">Browse Projects</a>
-                <?php elseif ($userRole === 'Client'): ?>
-                    <a href="/mintora/client/post_project.php" class="btn btn-outline-primary">Post a Project</a>
-                <?php endif; ?>
-            <?php else: ?>
-                <a href="/mintora/auth/login.php" class="btn btn-primary">Sign In</a>
-                <a href="/mintora/auth/register.php" class="btn btn-outline-primary">Create Account</a>
-            <?php endif; ?>
+            <?php foreach ($quickActions as [$actionLabel, $actionUrl, $actionIcon]): ?>
+                <a href="<?= htmlspecialchars($actionUrl, ENT_QUOTES, 'UTF-8') ?>" class="btn btn-outline-primary">
+                    <i class="bi bi-<?= htmlspecialchars($actionIcon, ENT_QUOTES, 'UTF-8') ?> me-1" aria-hidden="true"></i><?= htmlspecialchars($actionLabel, ENT_QUOTES, 'UTF-8') ?>
+                </a>
+            <?php endforeach; ?>
         </div>
     </div>
 </section>
 
 <section class="row row-cols-2 row-cols-lg-4 g-3 mb-5" aria-label="Live platform statistics">
     <?php foreach ([
-        'open_projects' => 'Open Projects',
-        'ai_freelancers' => 'AI Freelancers',
-        'ai_services' => 'AI Services',
-        'ai_skills' => 'AI Skills',
-    ] as $statKey => $statLabel): ?>
+        'open_projects' => ['Open Projects', 'folder2-open', 'blue'],
+        'ai_freelancers' => ['AI Freelancers', 'people-fill', 'indigo'],
+        'ai_services' => ['AI Services', 'briefcase-fill', 'green'],
+        'ai_skills' => ['AI Skills', 'lightbulb-fill', 'amber'],
+    ] as $statKey => [$statLabel, $statIcon, $statTone]): ?>
         <div class="col">
-            <div class="card h-100 border-0 shadow-sm">
+            <div class="card kpi-card h-100">
                 <div class="card-body">
+                    <div class="kpi-icon kpi-icon-<?= htmlspecialchars($statTone, ENT_QUOTES, 'UTF-8') ?> mb-3">
+                        <i class="bi bi-<?= htmlspecialchars($statIcon, ENT_QUOTES, 'UTF-8') ?>" aria-hidden="true"></i>
+                    </div>
                     <div class="text-secondary small fw-semibold text-uppercase mb-2"><?= htmlspecialchars($statLabel, ENT_QUOTES, 'UTF-8') ?></div>
                     <div class="h2 fw-bold mb-0"><?= htmlspecialchars(number_format($statistics[$statKey]), ENT_QUOTES, 'UTF-8') ?></div>
                 </div>
@@ -221,14 +237,11 @@ if ($userRole === 'Freelancer') {
 <section class="row g-3 mb-4" id="domains" aria-label="Artificial intelligence domains">
     <?php foreach ($domains as $domain): ?>
         <div class="col-sm-6 col-lg-4">
-            <article class="card domain-card h-100 border-0 shadow-sm position-relative">
+            <article class="card card-hover h-100 position-relative">
                 <div class="card-body p-4">
-                    <div class="domain-icon rounded-3 d-inline-flex align-items-center justify-content-center mb-3">
-                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
-                             stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="<?= htmlspecialchars($domain['icon'], ENT_QUOTES, 'UTF-8') ?>"></path>
-                        </svg>
-                    </div>
+                    <span class="domain-icon rounded-3 d-inline-flex align-items-center justify-content-center mb-3">
+                        <i class="bi bi-<?= htmlspecialchars($domain['icon'], ENT_QUOTES, 'UTF-8') ?>" aria-hidden="true"></i>
+                    </span>
                     <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
                         <h3 class="h5 fw-bold mb-0"><?= htmlspecialchars($domain['name'], ENT_QUOTES, 'UTF-8') ?></h3>
                         <span class="badge rounded-pill text-bg-light text-primary">

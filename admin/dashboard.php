@@ -81,14 +81,17 @@ require_once __DIR__ . '/../includes/header.php';
 
 <section class="row g-3 mb-4" aria-label="Platform moderation KPIs">
     <?php foreach ([
-        ['Total users', $totalUsers, 'primary'],
-        ['Suspended users', $suspendedUsers, 'danger'],
-        ['Total projects', $totalProjects, 'success'],
-        ['Open disputes', $openDisputes, 'warning'],
-    ] as [$label, $value, $color]): ?>
+        ['Total users', $totalUsers, 'primary', 'blue', 'people-fill'],
+        ['Suspended users', $suspendedUsers, 'danger', 'red', 'person-x-fill'],
+        ['Total projects', $totalProjects, 'success', 'green', 'folder2-open'],
+        ['Open disputes', $openDisputes, 'warning', 'amber', 'exclamation-triangle-fill'],
+    ] as [$label, $value, $color, $tone, $icon]): ?>
         <div class="col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm h-100">
+            <div class="card kpi-card h-100">
                 <div class="card-body">
+                    <div class="kpi-icon kpi-icon-<?= htmlspecialchars($tone, ENT_QUOTES, 'UTF-8') ?> mb-3">
+                        <i class="bi bi-<?= htmlspecialchars($icon, ENT_QUOTES, 'UTF-8') ?>" aria-hidden="true"></i>
+                    </div>
                     <p class="small text-uppercase fw-semibold text-secondary mb-2"><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></p>
                     <p class="h2 fw-bold text-<?= htmlspecialchars($color, ENT_QUOTES, 'UTF-8') ?> mb-0"><?= htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8') ?></p>
                 </div>
@@ -100,7 +103,7 @@ require_once __DIR__ . '/../includes/header.php';
 <section class="card border-0 shadow-sm">
     <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
         <h2 class="h5 mb-0">Recent disputes</h2>
-        <a href="/mintora/admin/disputes.php" class="small">View all</a>
+        <a href="/mintora/admin/disputes.php" class="btn btn-outline-secondary btn-sm">View all<i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
     </div>
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
@@ -115,15 +118,35 @@ require_once __DIR__ . '/../includes/header.php';
             </thead>
             <tbody>
                 <?php if ($recentDisputes === []): ?>
-                    <tr><td colspan="5" class="text-center text-secondary py-4">No disputes to show.</td></tr>
+                    <tr>
+                        <td colspan="5" class="text-center py-4">
+                            <div class="py-2">
+                                <i class="bi bi-inbox fs-3 text-secondary" aria-hidden="true"></i>
+                                <p class="fw-semibold mb-1">No recent disputes</p>
+                                <p class="small text-secondary mb-0">New reports will appear here when they need review.</p>
+                            </div>
+                        </td>
+                    </tr>
                 <?php else: ?>
                     <?php foreach ($recentDisputes as $dispute): ?>
+                        <?php
+                        $disputeBadgeClass = match ($dispute['Dispute_Status']) {
+                            'Open', 'Under Review' => 'badge-soft-warning',
+                            'Resolved' => 'badge-soft-success',
+                            'Closed' => 'badge-soft-secondary',
+                            default => 'badge-soft-secondary',
+                        };
+                        $createdAt = (int) strtotime((string) $dispute['Created_At']);
+                        ?>
                         <tr>
                             <td><?= htmlspecialchars((string) ($dispute['Project_Title'] ?? 'Unavailable project'), ENT_QUOTES, 'UTF-8') ?></td>
                             <td><?= htmlspecialchars((string) ($dispute['Raised_By_Name'] ?? 'Unknown user'), ENT_QUOTES, 'UTF-8') ?></td>
                             <td><?= htmlspecialchars((string) $dispute['Reason'], ENT_QUOTES, 'UTF-8') ?></td>
-                            <td><?= htmlspecialchars((string) $dispute['Dispute_Status'], ENT_QUOTES, 'UTF-8') ?></td>
-                            <td><?= htmlspecialchars((string) $dispute['Created_At'], ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><span class="badge <?= htmlspecialchars($disputeBadgeClass, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) $dispute['Dispute_Status'], ENT_QUOTES, 'UTF-8') ?></span></td>
+                            <td class="text-nowrap">
+                                <span><?= htmlspecialchars(date('M d, Y', $createdAt), ENT_QUOTES, 'UTF-8') ?></span><br>
+                                <span class="small text-muted"><?= htmlspecialchars(date('H:i', $createdAt), ENT_QUOTES, 'UTF-8') ?></span>
+                            </td>
                         </tr>
                     <?php endforeach; ?>
                 <?php endif; ?>

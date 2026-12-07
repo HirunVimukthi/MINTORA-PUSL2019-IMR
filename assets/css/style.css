@@ -1,0 +1,273 @@
+/* =========================================================
+   MINTORA — Global SaaS UI Polish Layer
+   ========================================================= */
+:root {
+  --mintora-navy: #0b1120;
+  --mintora-navy-soft: #1e293b;
+  --mintora-primary: #2563eb;
+  --mintora-primary-hover: #1d4ed8;
+  --mintora-indigo: #4f46e5;
+  --mintora-bg: #f4f6fb;
+  --mintora-surface: #ffffff;
+  --mintora-border: #e2e8f0;
+  --mintora-text: #0f172a;
+  --mintora-muted: #64748b;
+  --mintora-radius: 14px;
+  --mintora-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --mintora-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+/* Typography & Sticky Footer Layout */
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--mintora-bg);
+  color: var(--mintora-text);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+main, .mintora-main {
+  flex: 1 0 auto;
+}
+
+footer {
+  margin-top: auto;
+  background-color: var(--mintora-navy) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Navbar Polish */
+.navbar {
+  background: linear-gradient(90deg, #0b1120 0%, #111c33 100%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+  box-shadow: 0 2px 12px rgba(11, 17, 32, 0.18);
+}
+
+.navbar .nav-link {
+  color: #94a3b8 !important;
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.45rem 0.85rem !important;
+  border-radius: 8px;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.navbar .nav-link:hover {
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+.navbar .nav-link.active {
+  color: #ffffff !important;
+  background-color: rgba(37, 99, 235, 0.24);
+  font-weight: 600;
+}
+
+/* Headings & Eyebrow Labels */
+h1, h2, h3, h4, h5 {
+  letter-spacing: -0.02em;
+  color: var(--mintora-text);
+}
+
+/* Unified Elevated Cards */
+.card {
+  --bs-card-bg: var(--mintora-surface);
+  border: 1px solid var(--mintora-border) !important;
+  border-radius: var(--mintora-radius) !important;
+  box-shadow: var(--mintora-shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-hover:hover,
+.kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--mintora-shadow-md);
+  border-color: #cbd5e1 !important;
+}
+
+.card-header {
+  background-color: transparent !important;
+  border-bottom: 1px solid var(--mintora-border) !important;
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+}
+
+/* Hero Banner Enhancement (index.php) */
+.mintora-hero {
+  background: radial-gradient(circle at top right, #4f46e5 0%, #2563eb 42%, #0f172a 100%) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* KPI Icon Badges */
+.kpi-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+}
+
+.kpi-icon-blue   { background: #eff6ff; color: #2563eb; }
+.kpi-icon-indigo { background: #eef2ff; color: #4f46e5; }
+.kpi-icon-green  { background: #ecfdf5; color: #059669; }
+.kpi-icon-amber  { background: #fffbeb; color: #d97706; }
+.kpi-icon-red    { background: #fef2f2; color: #dc2626; }
+
+/* Modern Data Tables */
+.table-responsive {
+  border-radius: var(--mintora-radius);
+}
+
+.table {
+  margin-bottom: 0;
+  vertical-align: middle;
+}
+
+.table thead th {
+  background-color: #f8fafc !important;
+  color: var(--mintora-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--mintora-border) !important;
+  padding: 0.9rem 1rem;
+  white-space: nowrap;
+}
+
+.table tbody td {
+  padding: 0.95rem 1rem;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.92rem;
+}
+
+.table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Buttons, Forms & Badges */
+.btn {
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+  transition: all 0.16s ease;
+}
+
+.btn-primary {
+  background-color: var(--mintora-primary);
+  border-color: var(--mintora-primary);
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+}
+
+.btn-primary:hover {
+  background-color: var(--mintora-primary-hover);
+  border-color: var(--mintora-primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-outline-secondary {
+  border-color: #cbd5e1;
+  color: #334155;
+  background-color: #ffffff;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #f1f5f9;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.form-control, .form-select {
+  border-radius: 9px;
+  border-color: #cbd5e1;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.92rem;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--mintora-primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.badge {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 0.42em 0.72em;
+  border-radius: 999px;
+}
+
+.alert {
+  border-radius: 12px;
+  border-width: 1px;
+  font-size: 0.92rem;
+
+  body, button, .btn, input, select {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "clig" 0;
+}
+}
+.mintora-brand-mark {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+}
+
+/* Soft semantic status & role pills */
+.badge-soft-success   { background-color: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+.badge-soft-warning   { background-color: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+.badge-soft-danger    { background-color: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+.badge-soft-secondary { background-color: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+.badge-soft-primary   { background-color: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.badge-soft-indigo    { background-color: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
+
+/* Sleeker table action buttons */
+.table .btn-sm {
+  padding: 0.32rem 0.78rem;
+  font-size: 0.82rem;
+  border-radius: 8px;
+}
+/* Ensure headings inside dark hero banners stay crisp white */
+.mintora-hero h1,
+.mintora-hero h2,
+.mintora-hero h3,
+.mintora-hero h4,
+.mintora-hero p {
+  color: #ffffff;
+}
+
+/* Prevent horizontal clipping on dense multi-column tables inside half-width cards */
+.table.table-sm thead th {
+  padding: 0.65rem 0.6rem;
+  font-size: 0.72rem;
+}
+
+.table.table-sm tbody td {
+  padding: 0.7rem 0.6rem;
+  font-size: 0.84rem;
+  white-space: nowrap;
+}

@@ -96,7 +96,7 @@ require_once __DIR__ . '/../includes/header.php';
         <h1 class="h2 fw-bold mb-1">Disputes</h1>
         <p class="text-secondary mb-0">Review assignment details and record final resolutions.</p>
     </div>
-    <a class="btn btn-outline-secondary" href="/mintora/admin/dashboard.php">Back to dashboard</a>
+    <a class="btn btn-outline-secondary btn-sm" href="/mintora/admin/dashboard.php"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back to dashboard</a>
 </section>
 
 <?php if ($dataError !== ''): ?>
@@ -119,10 +119,27 @@ require_once __DIR__ . '/../includes/header.php';
             </thead>
             <tbody>
                 <?php if ($disputes === []): ?>
-                    <tr><td colspan="7" class="text-center text-secondary py-4">No disputes found.</td></tr>
+                    <tr>
+                        <td colspan="7" class="text-center py-4">
+                            <div class="py-2">
+                                <i class="bi bi-inbox fs-3 text-secondary" aria-hidden="true"></i>
+                                <p class="fw-semibold mb-1">No disputes to review</p>
+                                <p class="small text-secondary mb-0">Newly reported disputes will appear here.</p>
+                            </div>
+                        </td>
+                    </tr>
                 <?php else: ?>
                     <?php foreach ($disputes as $dispute): ?>
-                        <?php $awaitingResolution = in_array($dispute['Dispute_Status'], ['Open', 'Under Review'], true); ?>
+                        <?php
+                        $awaitingResolution = in_array($dispute['Dispute_Status'], ['Open', 'Under Review'], true);
+                        $disputeBadgeClass = match ($dispute['Dispute_Status']) {
+                            'Open', 'Under Review' => 'badge-soft-warning',
+                            'Resolved' => 'badge-soft-success',
+                            'Closed' => 'badge-soft-secondary',
+                            default => 'badge-soft-secondary',
+                        };
+                        $createdAt = (int) strtotime((string) $dispute['Created_At']);
+                        ?>
                         <tr>
                             <td>#<?= htmlspecialchars((string) $dispute['Dispute_ID'], ENT_QUOTES, 'UTF-8') ?></td>
                             <td>
@@ -131,9 +148,12 @@ require_once __DIR__ . '/../includes/header.php';
                             </td>
                             <td><?= htmlspecialchars((string) ($dispute['Raised_By_Name'] ?? 'Unknown user'), ENT_QUOTES, 'UTF-8') ?></td>
                             <td class="text-break" style="min-width: 14rem; max-width: 22rem; white-space: pre-wrap"><?= htmlspecialchars((string) $dispute['Reason'], ENT_QUOTES, 'UTF-8') ?></td>
-                            <td><?= htmlspecialchars((string) $dispute['Dispute_Status'], ENT_QUOTES, 'UTF-8') ?></td>
-                            <td><?= htmlspecialchars((string) $dispute['Created_At'], ENT_QUOTES, 'UTF-8') ?></td>
-                            <td style="min-width: 16rem">
+                            <td><span class="badge <?= htmlspecialchars($disputeBadgeClass, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) $dispute['Dispute_Status'], ENT_QUOTES, 'UTF-8') ?></span></td>
+                            <td class="text-nowrap">
+                                <span><?= htmlspecialchars(date('M d, Y', $createdAt), ENT_QUOTES, 'UTF-8') ?></span><br>
+                                <span class="small text-muted"><?= htmlspecialchars(date('H:i', $createdAt), ENT_QUOTES, 'UTF-8') ?></span>
+                            </td>
+                            <td style="min-width: 240px">
                                 <?php if ($awaitingResolution): ?>
                                     <form method="post" action="/mintora/admin/disputes.php" class="vstack gap-2">
                                         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['admin_csrf_token'], ENT_QUOTES, 'UTF-8') ?>">

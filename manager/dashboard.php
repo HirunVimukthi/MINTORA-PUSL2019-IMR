@@ -145,13 +145,13 @@ $categoryColors = [
     }
 </style>
 
-<section class="hero-gradient text-white rounded-4 shadow-sm p-4 p-md-5 mb-4">
+<section class="mintora-hero text-white rounded-4 shadow-sm p-4 p-md-5 mb-4">
     <div class="row align-items-center g-4">
         <div class="col-lg-8">
             <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                <span class="badge text-bg-light text-primary fw-semibold">Manager Analytics Module</span>
+                <span class="badge bg-white text-dark fw-semibold">Manager Analytics Module</span>
                 <?php if ($managerProfile !== null && !empty($managerProfile['Division'])): ?>
-                    <span class="badge bg-white bg-opacity-25 text-white">
+                    <span class="badge bg-white bg-opacity-25 text-white border border-white border-opacity-25">
                         <?= htmlspecialchars((string) $managerProfile['Division'], ENT_QUOTES, 'UTF-8') ?>
                     </span>
                 <?php endif; ?>
@@ -167,7 +167,7 @@ $categoryColors = [
             </p>
         </div>
         <div class="col-lg-4 text-lg-end">
-            <a href="/mintora/manager/reports.php" class="btn btn-light fw-semibold px-4 py-2 d-inline-flex align-items-center gap-2">
+            <a href="/mintora/manager/reports.php" class="btn btn-light text-dark fw-semibold px-4 py-2 d-inline-flex align-items-center gap-2">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
                     <path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h11A1.5 1.5 0 0 1 15 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5v-11zM2.5 2a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5h-11z"/>
                     <path d="M4 11.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1zm3-3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-4zm3-3a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-7z"/>
@@ -346,7 +346,7 @@ $categoryColors = [
                     </div>
                 <?php else: ?>
                     <div class="table-responsive">
-                        <table class="table table-hover align-middle mb-0 table-mgr small">
+                        <table class="table table-sm table-hover align-middle mb-0 table-mgr small">
                             <thead>
                                 <tr>
                                     <th class="ps-4 text-nowrap">Month</th>

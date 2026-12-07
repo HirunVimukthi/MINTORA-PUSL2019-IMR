@@ -79,7 +79,7 @@ h1, h2, h3, h4, h5 {
 
 /* Unified Elevated Cards */
 .card {
-  background-color: var(--mintora-surface);
+  --bs-card-bg: var(--mintora-surface);
   border: 1px solid var(--mintora-border) !important;
   border-radius: var(--mintora-radius) !important;
   box-shadow: var(--mintora-shadow-sm);
@@ -250,4 +250,24 @@ h1, h2, h3, h4, h5 {
   padding: 0.32rem 0.78rem;
   font-size: 0.82rem;
   border-radius: 8px;
+}
+/* Ensure headings inside dark hero banners stay crisp white */
+.mintora-hero h1,
+.mintora-hero h2,
+.mintora-hero h3,
+.mintora-hero h4,
+.mintora-hero p {
+  color: #ffffff;
+}
+
+/* Prevent horizontal clipping on dense multi-column tables inside half-width cards */
+.table.table-sm thead th {
+  padding: 0.65rem 0.6rem;
+  font-size: 0.72rem;
+}
+
+.table.table-sm tbody td {
+  padding: 0.7rem 0.6rem;
+  font-size: 0.84rem;
+  white-space: nowrap;
 }

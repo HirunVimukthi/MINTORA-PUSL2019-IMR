@@ -92,7 +92,7 @@ $dashboardUrls = [
     'Manager' => '/mintora/manager/dashboard.php',
 ];
 $dashboardUrl = $dashboardUrls[$userRole] ?? '/mintora/index.php';
-$domainUrl = '/mintora/auth/register.php';
+$domainUrl = $isLoggedIn ? $dashboardUrl : '/mintora/auth/login.php';
 if ($userRole === 'Freelancer') {
     $domainUrl = '/mintora/freelancer/browse_projects.php';
 } elseif ($userRole === 'Client') {
@@ -113,11 +113,11 @@ if ($userRole === 'Freelancer') {
     .domain-pill {
         color: #FFFFFF;
         background: rgba(255,255,255,0.14);
-        border: 1px solid rgba(255,255,255,0.24);
+        border: 1px solid rgba(255,255,255,0.28);
         backdrop-filter: blur(8px);
     }
     .domain-card {
-        transition: transform 180ms ease, box-shadow 180ms ease;
+        transition: all 0.2s ease;
     }
     .domain-card:hover {
         transform: translateY(-3px);

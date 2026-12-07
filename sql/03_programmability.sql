@@ -213,3 +213,92 @@ BEGIN
 END//
 
 DELIMITER ;
+
+CREATE OR REPLACE VIEW vw_platform_revenue AS
+SELECT
+    DATE_FORMAT(Paid_At, '%Y-%m') AS Revenue_Month,
+    YEAR(Paid_At) AS Revenue_Year,
+    MONTH(Paid_At) AS Revenue_Month_Num,
+    Payment_Method,
+    COUNT(Payment_ID) AS Completed_Transactions,
+    COALESCE(SUM(Amount_Paid), 0.00) AS Gross_Revenue,
+    COALESCE(SUM(Platform_Fee), 0.00) AS Total_Platform_Fee,
+    COALESCE(SUM(Net_Freelancer_Amount), 0.00) AS Total_Net_Payout
+FROM PAYMENT
+WHERE Payment_Status = 'Completed'
+GROUP BY DATE_FORMAT(Paid_At, '%Y-%m'), YEAR(Paid_At), MONTH(Paid_At), Payment_Method
+ORDER BY Revenue_Month DESC, Gross_Revenue DESC;
+
+-- Top Freelancers View (Distinct completed projects & completed payouts)
+CREATE OR REPLACE VIEW vw_top_freelancers AS
+SELECT
+    f.Freelancer_ID,
+    u.Full_Name AS Freelancer_Name,
+    u.Account_Status,
+    COALESCE(f.Avg_Rating, 0.00) AS Avg_Rating,
+    COUNT(DISTINCT CASE
+        WHEN pa.Assignment_Status = 'Completed' THEN pa.Assignment_ID
+    END) AS Completed_Projects,
+    COALESCE(SUM(p.Net_Freelancer_Amount), 0.00) AS Total_Net_Earnings,
+    RANK() OVER (
+        ORDER BY
+            COUNT(DISTINCT CASE WHEN pa.Assignment_Status = 'Completed' THEN pa.Assignment_ID END) DESC,
+            COALESCE(SUM(p.Net_Freelancer_Amount), 0.00) DESC,
+            COALESCE(f.Avg_Rating, 0.00) DESC
+    ) AS Performance_Rank
+FROM `USER` AS u
+INNER JOIN FREELANCER AS f
+    ON u.User_ID = f.Freelancer_ID
+LEFT JOIN PROJECT_ASSIGNMENT AS pa
+    ON f.Freelancer_ID = pa.Freelancer_ID
+LEFT JOIN PAYMENT AS p
+    ON pa.Assignment_ID = p.Assignment_ID
+    AND p.Payment_Status = 'Completed'
+WHERE u.User_Role = 'Freelancer'
+GROUP BY f.Freelancer_ID, u.Full_Name, u.Account_Status, f.Avg_Rating
+ORDER BY Completed_Projects DESC, Total_Net_Earnings DESC, Avg_Rating DESC, Freelancer_Name ASC;
+
+-- AI Skill Category Demand View (Including zero-demand skills)
+CREATE OR REPLACE VIEW vw_category_demand AS
+SELECT
+    s.Skill_ID,
+    s.Skill_Name,
+    s.AI_Category,
+    COUNT(DISTINCT pr.Project_ID) AS Project_Demand,
+    COALESCE(ROUND(AVG(p.Budget_Amount), 2), 0.00) AS Avg_Project_Budget,
+    COALESCE(SUM(p.Budget_Amount), 0.00) AS Total_Project_Budget
+FROM AI_SKILL AS s
+LEFT JOIN PROJECT_REQUIREMENT AS pr
+    ON s.Skill_ID = pr.Skill_ID
+LEFT JOIN PROJECT AS p
+    ON pr.Project_ID = p.Project_ID
+GROUP BY s.Skill_ID, s.Skill_Name, s.AI_Category
+ORDER BY Project_Demand DESC, Avg_Project_Budget DESC, s.Skill_Name ASC;
+
+-- Stored Procedure 3 - Monthly Revenue Report (p_month = 0 for full year)
+DROP PROCEDURE IF EXISTS sp_monthly_revenue_report;
+
+DELIMITER //
+
+CREATE PROCEDURE sp_monthly_revenue_report(
+    IN p_year INT,
+    IN p_month INT
+)
+BEGIN
+    SELECT
+        YEAR(Paid_At) AS Report_Year,
+        MONTH(Paid_At) AS Report_Month,
+        MONTHNAME(Paid_At) AS Month_Name,
+        COUNT(Payment_ID) AS Transaction_Count,
+        COALESCE(SUM(Amount_Paid), 0.00) AS Gross_Revenue,
+        COALESCE(SUM(Platform_Fee), 0.00) AS Platform_Commission,
+        COALESCE(SUM(Net_Freelancer_Amount), 0.00) AS Net_Freelancer_Payout
+    FROM PAYMENT
+    WHERE Payment_Status = 'Completed'
+      AND YEAR(Paid_At) = p_year
+      AND (p_month = 0 OR MONTH(Paid_At) = p_month)
+    GROUP BY YEAR(Paid_At), MONTH(Paid_At), MONTHNAME(Paid_At)
+    ORDER BY Report_Year ASC, Report_Month ASC;
+END//
+
+DELIMITER ;

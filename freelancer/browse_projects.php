@@ -27,7 +27,12 @@ $postedBid = '';
 $postedDays = '';
 $postedCoverLetter = '';
 
+if (!isset($_SESSION['freelancer_csrf_token'])) {
+    $_SESSION['freelancer_csrf_token'] = bin2hex(random_bytes(32));
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $postedToken = $_POST['csrf_token'] ?? '';
     $rawProjectId = $_POST['project_id'] ?? null;
     $postedProjectId = is_scalar($rawProjectId)
         ? filter_var((string) $rawProjectId, FILTER_VALIDATE_INT)
@@ -36,7 +41,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $postedDays = is_string($_POST['estimated_days'] ?? null) ? trim($_POST['estimated_days']) : '';
     $postedCoverLetter = is_string($_POST['cover_letter'] ?? null) ? trim($_POST['cover_letter']) : '';
 
-    if ($pdo === null) {
+    if (!is_string($postedToken) || !hash_equals($_SESSION['freelancer_csrf_token'], $postedToken)) {
+        $errorMessage = 'Your form session has expired. Please try again.';
+    } elseif ($pdo === null) {
         $errorMessage = 'Database connection is unavailable.';
     } elseif ($postedProjectId === false || $postedProjectId < 1) {
         $errorMessage = 'Please select a valid project.';
@@ -218,6 +225,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <?php else: ?>
                             <form method="post" action="browse_projects.php<?= $selectedSkillId === null ? '' : '?skill_id=' . htmlspecialchars((string) $selectedSkillId, ENT_QUOTES, 'UTF-8') ?>"
                                   class="border-top pt-3">
+                                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['freelancer_csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
                                 <input type="hidden" name="project_id" value="<?= htmlspecialchars((string) $project['Project_ID'], ENT_QUOTES, 'UTF-8') ?>">
                                 <div class="row g-3">
                                     <div class="col-sm-4 col-lg-3">

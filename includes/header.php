@@ -53,6 +53,7 @@ $isActive = static function (string $path) use ($currentPage): bool {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>MINTORA</title>
+    <link rel="icon" type="image/png" href="/mintora/assets/img/mintora-logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -64,7 +65,7 @@ $isActive = static function (string $path) use ($currentPage): bool {
 <nav class="navbar navbar-expand-lg navbar-dark navbar-mintora shadow-sm">
     <div class="container">
         <a class="navbar-brand fw-bold d-inline-flex align-items-center gap-2" href="/mintora/index.php">
-            <span class="mintora-brand-mark">M</span>
+            <img src="/mintora/assets/img/mintora-logo.png" alt="MINTORA" height="32" class="rounded-2">
             MINTORA
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
@@ -90,7 +91,7 @@ $isActive = static function (string $path) use ($currentPage): bool {
             <div class="ms-auto d-flex align-items-center gap-2 mt-3 mt-lg-0">
                 <?php if ($loggedIn): ?>
                     <span class="text-white fw-semibold"><?= htmlspecialchars($fullName, ENT_QUOTES, 'UTF-8') ?></span>
-                    <span class="badge text-bg-primary"><?= htmlspecialchars($userRole, ENT_QUOTES, 'UTF-8') ?></span>
+                    <span class="badge rounded-pill bg-white bg-opacity-10 text-white border border-white border-opacity-25"><?= htmlspecialchars($userRole, ENT_QUOTES, 'UTF-8') ?></span>
                     <a class="btn btn-outline-light btn-sm" href="/mintora/auth/logout.php"><i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i>Logout</a>
                 <?php else: ?>
                     <a class="btn btn-outline-light btn-sm" href="/mintora/auth/login.php"><i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i>Login</a>

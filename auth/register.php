@@ -144,24 +144,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="card-body p-4 p-md-5">
                 <h1 class="h3 mb-4">Create your MINTORA account</h1>
                 <?php if ($errorMessage !== ''): ?>
-                    <div class="alert alert-danger" role="alert"><?= htmlspecialchars($errorMessage) ?></div>
+                    <div class="alert alert-danger" role="alert"><?= htmlspecialchars($errorMessage, ENT_QUOTES, 'UTF-8') ?></div>
                 <?php endif; ?>
                 <form method="post" action="/mintora/auth/register.php" novalidate>
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label for="full_name" class="form-label">Full Name</label>
                             <input type="text" class="form-control" id="full_name" name="full_name" required
-                                   value="<?= htmlspecialchars($_POST['full_name'] ?? '') ?>">
+                                   value="<?= htmlspecialchars($_POST['full_name'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
                         </div>
                         <div class="col-md-6">
                             <label for="email" class="form-label">Email</label>
                             <input type="email" class="form-control" id="email" name="email" required
-                                   value="<?= htmlspecialchars($_POST['email'] ?? '') ?>">
+                                   value="<?= htmlspecialchars($_POST['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
                         </div>
                         <div class="col-md-6">
                             <label for="phone" class="form-label">Phone</label>
                             <input type="tel" class="form-control" id="phone" name="phone"
-                                   value="<?= htmlspecialchars($_POST['phone'] ?? '') ?>">
+                                   value="<?= htmlspecialchars($_POST['phone'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
                         </div>
                         <div class="col-md-6">
                             <label for="password" class="form-label">Password</label>
@@ -172,8 +172,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <select class="form-select" id="role" name="role" required>
                                 <option value="">Select a role</option>
                                 <?php foreach (['Freelancer', 'Client', 'Admin', 'Manager'] as $roleOption): ?>
-                                    <option value="<?= $roleOption ?>" <?= (($_POST['role'] ?? '') === $roleOption) ? 'selected' : '' ?>>
-                                        <?= $roleOption ?>
+                                    <option value="<?= htmlspecialchars($roleOption, ENT_QUOTES, 'UTF-8') ?>" <?= (($_POST['role'] ?? '') === $roleOption) ? 'selected' : '' ?>>
+                                        <?= htmlspecialchars($roleOption, ENT_QUOTES, 'UTF-8') ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
@@ -185,17 +185,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 <div class="row g-3">
                                     <div class="col-12">
                                         <label for="bio" class="form-label">Bio</label>
-                                        <textarea class="form-control" id="bio" name="bio" rows="3"><?= htmlspecialchars($_POST['bio'] ?? '') ?></textarea>
+                                        <textarea class="form-control" id="bio" name="bio" rows="3"><?= htmlspecialchars($_POST['bio'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
                                     </div>
                                     <div class="col-md-6">
                                         <label for="hourly_rate" class="form-label">Hourly Rate</label>
                                         <input type="number" class="form-control" id="hourly_rate" name="hourly_rate" min="0" step="0.01"
-                                               value="<?= htmlspecialchars($_POST['hourly_rate'] ?? '') ?>">
+                                               value="<?= htmlspecialchars($_POST['hourly_rate'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
                                     </div>
                                     <div class="col-md-6">
                                         <label for="experience_years" class="form-label">Experience Years</label>
                                         <input type="number" class="form-control" id="experience_years" name="experience_years" min="0" step="1"
-                                               value="<?= htmlspecialchars($_POST['experience_years'] ?? '') ?>">
+                                               value="<?= htmlspecialchars($_POST['experience_years'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
                                     </div>
                                 </div>
                             </div>
@@ -210,8 +210,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                         <select class="form-select" id="client_type" name="client_type">
                                             <option value="">Select type</option>
                                             <?php foreach (['Individual', 'Organization'] as $clientTypeOption): ?>
-                                                <option value="<?= $clientTypeOption ?>" <?= (($_POST['client_type'] ?? '') === $clientTypeOption) ? 'selected' : '' ?>>
-                                                    <?= $clientTypeOption ?>
+                                                <option value="<?= htmlspecialchars($clientTypeOption, ENT_QUOTES, 'UTF-8') ?>" <?= (($_POST['client_type'] ?? '') === $clientTypeOption) ? 'selected' : '' ?>>
+                                                    <?= htmlspecialchars($clientTypeOption, ENT_QUOTES, 'UTF-8') ?>
                                                 </option>
                                             <?php endforeach; ?>
                                         </select>
@@ -219,17 +219,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     <div class="col-md-6">
                                         <label for="company_name" class="form-label">Company Name</label>
                                         <input type="text" class="form-control" id="company_name" name="company_name"
-                                               value="<?= htmlspecialchars($_POST['company_name'] ?? '') ?>">
+                                               value="<?= htmlspecialchars($_POST['company_name'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
                                     </div>
                                     <div class="col-md-6">
                                         <label for="industry" class="form-label">Industry</label>
                                         <input type="text" class="form-control" id="industry" name="industry"
-                                               value="<?= htmlspecialchars($_POST['industry'] ?? '') ?>">
+                                               value="<?= htmlspecialchars($_POST['industry'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
                                     </div>
                                     <div class="col-md-6">
                                         <label for="country" class="form-label">Country</label>
                                         <input type="text" class="form-control" id="country" name="country"
-                                               value="<?= htmlspecialchars($_POST['country'] ?? '') ?>">
+                                               value="<?= htmlspecialchars($_POST['country'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
                                     </div>
                                 </div>
                             </div>
@@ -239,7 +239,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <div class="border rounded p-3">
                                 <label for="department" class="form-label">Department</label>
                                 <input type="text" class="form-control" id="department" name="department"
-                                       value="<?= htmlspecialchars($_POST['department'] ?? '') ?>">
+                                       value="<?= htmlspecialchars($_POST['department'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
                             </div>
                         </div>
 
@@ -249,12 +249,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     <div class="col-md-6">
                                         <label for="division" class="form-label">Division</label>
                                         <input type="text" class="form-control" id="division" name="division"
-                                               value="<?= htmlspecialchars($_POST['division'] ?? '') ?>">
+                                               value="<?= htmlspecialchars($_POST['division'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
                                     </div>
                                     <div class="col-md-6">
                                         <label for="report_scope" class="form-label">Report Scope</label>
                                         <input type="text" class="form-control" id="report_scope" name="report_scope"
-                                               value="<?= htmlspecialchars($_POST['report_scope'] ?? '') ?>">
+                                               value="<?= htmlspecialchars($_POST['report_scope'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
                                     </div>
                                 </div>
                             </div>

@@ -19,7 +19,15 @@ $netEarnings = '0.00';
 $notice = '';
 $errorMessage = '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo !== null) {
+if (!isset($_SESSION['freelancer_csrf_token'])) {
+    $_SESSION['freelancer_csrf_token'] = bin2hex(random_bytes(32));
+}
+
+$postedToken = $_POST['csrf_token'] ?? '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST'
+    && (!is_string($postedToken) || !hash_equals($_SESSION['freelancer_csrf_token'], $postedToken))) {
+    $errorMessage = 'Your form session has expired. Please try again.';
+} elseif ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo !== null) {
     $action = $_POST['skill_action'] ?? '';
     $rawSkillId = $_POST['skill_id'] ?? null;
     $skillId = is_scalar($rawSkillId)
@@ -250,6 +258,7 @@ require_once __DIR__ . '/../includes/header.php';
                                 <td><?= htmlspecialchars((string) $skill['Years_Used'], ENT_QUOTES, 'UTF-8') ?></td>
                                 <td>
                                     <form method="post" action="dashboard.php">
+                                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['freelancer_csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
                                         <input type="hidden" name="skill_action" value="remove">
                                         <input type="hidden" name="skill_id" value="<?= htmlspecialchars((string) $skill['Skill_ID'], ENT_QUOTES, 'UTF-8') ?>">
                                         <button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
@@ -266,6 +275,7 @@ require_once __DIR__ . '/../includes/header.php';
 
             <?php if ($availableSkills): ?>
                 <form method="post" action="dashboard.php" class="row g-3 align-items-end">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['freelancer_csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
                     <input type="hidden" name="skill_action" value="add">
                     <div class="col-md-4">
                         <label for="skill_id" class="form-label">AI skill</label>

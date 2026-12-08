@@ -590,3 +590,135 @@ code {
     break-inside: avoid;
   }
 }
+
+/* --------------------------------------------------------------------------
+   8. Split Authentication Screens
+   -------------------------------------------------------------------------- */
+.auth-layout {
+  margin-block: 1.5rem 2rem;
+}
+
+.auth-card {
+  overflow: hidden;
+  border-radius: 1.25rem !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.auth-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1.25rem 2.5rem rgba(15, 23, 42, 0.14) !important;
+}
+
+.auth-brand-panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  color: #ffffff;
+  background: linear-gradient(145deg, #0b1120 0%, #172554 48%, #2563eb 100%);
+  isolation: isolate;
+}
+
+.auth-brand-panel::after {
+  position: absolute;
+  z-index: -1;
+  right: -6rem;
+  bottom: -8rem;
+  width: 20rem;
+  height: 20rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2.5rem rgba(255, 255, 255, 0.035), 0 0 0 5rem rgba(255, 255, 255, 0.025);
+  content: "";
+}
+
+.auth-brand-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+.auth-brand-logo {
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0.5rem 1.5rem rgba(2, 6, 23, 0.2);
+}
+
+.auth-brand-eyebrow {
+  color: rgba(219, 234, 254, 0.8);
+  letter-spacing: 0.12em;
+}
+
+.auth-brand-intro {
+  color: rgba(239, 246, 255, 0.78);
+  line-height: 1.7;
+}
+
+.auth-highlight-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.auth-highlight-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.5;
+}
+
+.auth-highlight-list i {
+  flex: 0 0 auto;
+  margin-top: 0.1rem;
+  color: #93c5fd;
+  font-size: 1.1rem;
+}
+
+.auth-form-panel {
+  display: flex;
+  align-items: center;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  background: #ffffff;
+}
+
+.auth-form-content {
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+.auth-register-content {
+  max-width: 40rem;
+}
+
+.auth-form-panel .input-group-text {
+  color: #64748b;
+  background-color: #f8fafc;
+}
+
+.auth-password-toggle {
+  min-width: 2.9rem;
+}
+
+@media (max-width: 991.98px) {
+  .auth-brand-panel {
+    padding: 2rem;
+  }
+
+  .auth-brand-logo {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .auth-form-panel {
+    padding: 2rem;
+  }
+}

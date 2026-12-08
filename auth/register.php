@@ -138,134 +138,162 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
-<div class="row justify-content-center">
-    <div class="col-lg-8 col-xl-7">
-        <div class="card border-0 shadow-lg">
-            <div class="card-body p-4 p-md-5">
-                <h1 class="h3 mb-4">Create your MINTORA account</h1>
-                <?php if ($errorMessage !== ''): ?>
-                    <div class="alert alert-danger" role="alert"><?= htmlspecialchars($errorMessage, ENT_QUOTES, 'UTF-8') ?></div>
-                <?php endif; ?>
-                <form method="post" action="/mintora/auth/register.php" novalidate>
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <label for="full_name" class="form-label">Full Name</label>
-                            <input type="text" class="form-control" id="full_name" name="full_name" required
-                                   value="<?= htmlspecialchars($_POST['full_name'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-                        </div>
-                        <div class="col-md-6">
-                            <label for="email" class="form-label">Email</label>
-                            <input type="email" class="form-control" id="email" name="email" required
-                                   value="<?= htmlspecialchars($_POST['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-                        </div>
-                        <div class="col-md-6">
-                            <label for="phone" class="form-label">Phone</label>
-                            <input type="tel" class="form-control" id="phone" name="phone"
-                                   value="<?= htmlspecialchars($_POST['phone'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-                        </div>
-                        <div class="col-md-6">
-                            <label for="password" class="form-label">Password</label>
-                            <input type="password" class="form-control" id="password" name="password" minlength="8" required>
-                        </div>
-                        <div class="col-12">
-                            <label for="role" class="form-label">Role</label>
-                            <select class="form-select" id="role" name="role" required>
-                                <option value="">Select a role</option>
-                                <?php foreach (['Freelancer', 'Client', 'Admin', 'Manager'] as $roleOption): ?>
-                                    <option value="<?= htmlspecialchars($roleOption, ENT_QUOTES, 'UTF-8') ?>" <?= (($_POST['role'] ?? '') === $roleOption) ? 'selected' : '' ?>>
-                                        <?= htmlspecialchars($roleOption, ENT_QUOTES, 'UTF-8') ?>
-                                    </option>
-                                <?php endforeach; ?>
-                            </select>
-                        </div>
-
-                        <div class="col-12 role-fields" data-role="Freelancer" hidden>
-                            <div class="border rounded p-3">
-                                <h2 class="h6">Freelancer details</h2>
-                                <div class="row g-3">
-                                    <div class="col-12">
-                                        <label for="bio" class="form-label">Bio</label>
-                                        <textarea class="form-control" id="bio" name="bio" rows="3"><?= htmlspecialchars($_POST['bio'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label for="hourly_rate" class="form-label">Hourly Rate</label>
-                                        <input type="number" class="form-control" id="hourly_rate" name="hourly_rate" min="0" step="0.01"
-                                               value="<?= htmlspecialchars($_POST['hourly_rate'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label for="experience_years" class="form-label">Experience Years</label>
-                                        <input type="number" class="form-control" id="experience_years" name="experience_years" min="0" step="1"
-                                               value="<?= htmlspecialchars($_POST['experience_years'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12 role-fields" data-role="Client" hidden>
-                            <div class="border rounded p-3">
-                                <h2 class="h6">Client details</h2>
-                                <div class="row g-3">
-                                    <div class="col-md-6">
-                                        <label for="client_type" class="form-label">Client Type</label>
-                                        <select class="form-select" id="client_type" name="client_type">
-                                            <option value="">Select type</option>
-                                            <?php foreach (['Individual', 'Organization'] as $clientTypeOption): ?>
-                                                <option value="<?= htmlspecialchars($clientTypeOption, ENT_QUOTES, 'UTF-8') ?>" <?= (($_POST['client_type'] ?? '') === $clientTypeOption) ? 'selected' : '' ?>>
-                                                    <?= htmlspecialchars($clientTypeOption, ENT_QUOTES, 'UTF-8') ?>
-                                                </option>
-                                            <?php endforeach; ?>
-                                        </select>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label for="company_name" class="form-label">Company Name</label>
-                                        <input type="text" class="form-control" id="company_name" name="company_name"
-                                               value="<?= htmlspecialchars($_POST['company_name'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label for="industry" class="form-label">Industry</label>
-                                        <input type="text" class="form-control" id="industry" name="industry"
-                                               value="<?= htmlspecialchars($_POST['industry'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label for="country" class="form-label">Country</label>
-                                        <input type="text" class="form-control" id="country" name="country"
-                                               value="<?= htmlspecialchars($_POST['country'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12 role-fields" data-role="Admin" hidden>
-                            <div class="border rounded p-3">
-                                <label for="department" class="form-label">Department</label>
-                                <input type="text" class="form-control" id="department" name="department"
-                                       value="<?= htmlspecialchars($_POST['department'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-                            </div>
-                        </div>
-
-                        <div class="col-12 role-fields" data-role="Manager" hidden>
-                            <div class="border rounded p-3">
-                                <div class="row g-3">
-                                    <div class="col-md-6">
-                                        <label for="division" class="form-label">Division</label>
-                                        <input type="text" class="form-control" id="division" name="division"
-                                               value="<?= htmlspecialchars($_POST['division'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label for="report_scope" class="form-label">Report Scope</label>
-                                        <input type="text" class="form-control" id="report_scope" name="report_scope"
-                                               value="<?= htmlspecialchars($_POST['report_scope'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12">
-                            <button type="submit" class="btn btn-primary px-4">Create Account</button>
-                            <a href="/mintora/auth/login.php" class="btn btn-link">Already have an account?</a>
-                        </div>
+<div class="row justify-content-center auth-layout">
+    <div class="col-12 col-xxl-11">
+        <div class="card auth-card border-0 shadow-lg">
+            <div class="row g-0">
+                <section class="col-lg-5 auth-brand-panel">
+                    <div class="auth-brand-content">
+                        <img src="/mintora/assets/img/mintora-logo.png" alt="MINTORA" class="auth-brand-logo mb-4">
+                        <p class="text-uppercase small fw-semibold auth-brand-eyebrow">AI talent marketplace</p>
+                        <h2 class="h3 text-white mb-3">Build what's next with MINTORA.</h2>
+                        <p class="auth-brand-intro mb-4">Bring ambitious AI projects and exceptional talent together.</p>
+                        <ul class="auth-highlight-list">
+                            <li><i class="bi bi-stars" aria-hidden="true"></i><span>Discover work across six AI domains.</span></li>
+                            <li><i class="bi bi-wallet2" aria-hidden="true"></i><span>Track automated commissions and payments.</span></li>
+                            <li><i class="bi bi-people" aria-hidden="true"></i><span>Purpose-built Client, Freelancer, Manager, and Admin portals.</span></li>
+                        </ul>
                     </div>
-                </form>
+                </section>
+                <section class="col-lg-7 auth-form-panel">
+                    <div class="auth-form-content auth-register-content">
+                        <h1 class="h3 mb-2">Create your MINTORA account</h1>
+                        <p class="text-secondary mb-4">Start connecting with the AI community.</p>
+                        <?php if ($errorMessage !== ''): ?>
+                            <div class="alert alert-danger" role="alert"><?= htmlspecialchars($errorMessage, ENT_QUOTES, 'UTF-8') ?></div>
+                        <?php endif; ?>
+                        <form method="post" action="/mintora/auth/register.php" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="full_name" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="full_name" name="full_name" required
+                                           value="<?= htmlspecialchars($_POST['full_name'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-envelope" aria-hidden="true"></i></span>
+                                        <input type="email" class="form-control" id="email" name="email" required
+                                               value="<?= htmlspecialchars($_POST['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone"
+                                           value="<?= htmlspecialchars($_POST['phone'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="password" class="form-label">Password</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-lock" aria-hidden="true"></i></span>
+                                        <input type="password" class="form-control" id="password" name="password" minlength="8" required>
+                                        <button type="button" class="btn btn-outline-secondary auth-password-toggle"
+                                                data-password-toggle="password" aria-label="Show password" title="Show password">
+                                            <i class="bi bi-eye" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="role" class="form-label">Role</label>
+                                    <select class="form-select" id="role" name="role" required>
+                                        <option value="">Select a role</option>
+                                        <?php foreach (['Freelancer', 'Client', 'Admin', 'Manager'] as $roleOption): ?>
+                                            <option value="<?= htmlspecialchars($roleOption, ENT_QUOTES, 'UTF-8') ?>" <?= (($_POST['role'] ?? '') === $roleOption) ? 'selected' : '' ?>>
+                                                <?= htmlspecialchars($roleOption, ENT_QUOTES, 'UTF-8') ?>
+                                            </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+
+                                <div class="col-12 role-fields" data-role="Freelancer" hidden>
+                                    <div class="border rounded p-3">
+                                        <h2 class="h6">Freelancer details</h2>
+                                        <div class="row g-3">
+                                            <div class="col-12">
+                                                <label for="bio" class="form-label">Bio</label>
+                                                <textarea class="form-control" id="bio" name="bio" rows="3"><?= htmlspecialchars($_POST['bio'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="hourly_rate" class="form-label">Hourly Rate</label>
+                                                <input type="number" class="form-control" id="hourly_rate" name="hourly_rate" min="0" step="0.01"
+                                                       value="<?= htmlspecialchars($_POST['hourly_rate'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="experience_years" class="form-label">Experience Years</label>
+                                                <input type="number" class="form-control" id="experience_years" name="experience_years" min="0" step="1"
+                                                       value="<?= htmlspecialchars($_POST['experience_years'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 role-fields" data-role="Client" hidden>
+                                    <div class="border rounded p-3">
+                                        <h2 class="h6">Client details</h2>
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label for="client_type" class="form-label">Client Type</label>
+                                                <select class="form-select" id="client_type" name="client_type">
+                                                    <option value="">Select type</option>
+                                                    <?php foreach (['Individual', 'Organization'] as $clientTypeOption): ?>
+                                                        <option value="<?= htmlspecialchars($clientTypeOption, ENT_QUOTES, 'UTF-8') ?>" <?= (($_POST['client_type'] ?? '') === $clientTypeOption) ? 'selected' : '' ?>>
+                                                            <?= htmlspecialchars($clientTypeOption, ENT_QUOTES, 'UTF-8') ?>
+                                                        </option>
+                                                    <?php endforeach; ?>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="company_name" class="form-label">Company Name</label>
+                                                <input type="text" class="form-control" id="company_name" name="company_name"
+                                                       value="<?= htmlspecialchars($_POST['company_name'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="industry" class="form-label">Industry</label>
+                                                <input type="text" class="form-control" id="industry" name="industry"
+                                                       value="<?= htmlspecialchars($_POST['industry'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="country" class="form-label">Country</label>
+                                                <input type="text" class="form-control" id="country" name="country"
+                                                       value="<?= htmlspecialchars($_POST['country'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 role-fields" data-role="Admin" hidden>
+                                    <div class="border rounded p-3">
+                                        <label for="department" class="form-label">Department</label>
+                                        <input type="text" class="form-control" id="department" name="department"
+                                               value="<?= htmlspecialchars($_POST['department'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                                    </div>
+                                </div>
+
+                                <div class="col-12 role-fields" data-role="Manager" hidden>
+                                    <div class="border rounded p-3">
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label for="division" class="form-label">Division</label>
+                                                <input type="text" class="form-control" id="division" name="division"
+                                                       value="<?= htmlspecialchars($_POST['division'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="report_scope" class="form-label">Report Scope</label>
+                                                <input type="text" class="form-control" id="report_scope" name="report_scope"
+                                                       value="<?= htmlspecialchars($_POST['report_scope'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary px-4">Create Account</button>
+                                    <a href="/mintora/auth/login.php" class="btn btn-link">Already have an account?</a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </section>
             </div>
         </div>
     </div>
@@ -284,6 +312,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     roleSelect.addEventListener('change', toggleRoleFields);
     toggleRoleFields();
+
+    document.querySelectorAll('[data-password-toggle]').forEach((toggle) => {
+        const passwordInput = document.getElementById(toggle.dataset.passwordToggle);
+        const icon = toggle.querySelector('i');
+
+        toggle.addEventListener('click', () => {
+            const showPassword = passwordInput.type === 'password';
+            passwordInput.type = showPassword ? 'text' : 'password';
+            toggle.setAttribute('aria-label', showPassword ? 'Hide password' : 'Show password');
+            toggle.setAttribute('title', showPassword ? 'Hide password' : 'Show password');
+            icon.classList.toggle('bi-eye', !showPassword);
+            icon.classList.toggle('bi-eye-slash', showPassword);
+        });
+    });
 </script>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
